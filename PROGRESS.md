@@ -1,9 +1,9 @@
 # YMo User — Tiến độ dự án
 
-**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — cập nhật quy tắc loại xe, Trip và auto-accept  
+**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — đơn giản hóa DriverSession: tổng số chuyến và tổng thời gian  
 **Tiến độ checklist:** 2/47 task DONE (4.3% số lượng task, không phải phần trăm khối lượng/thời gian).  
-**Đang làm thực tế:** 00-004 IN_PROGRESS — Tân chốt Car4=4, Car7=7 và Trip không chứa DriverSessionId; lập [assignment riêng và ranking auto-accept đề xuất](docs/06-USER-DRIVER-ALIGNMENT.md). Chờ xác nhận phân công/contract với Driver. Chưa code.  
-**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline (độc lập); thống nhất D-016/D-018 và mapping với Driver để hoàn tất 00-004. D-019 ranking, offer/location/realtime chốt ở Phase 07–08.  
+**Đang làm thực tế:** 00-004 IN_PROGRESS — Tân chốt Car4=4, Car7=7 và Trip không chứa DriverSessionId; phiên chỉ tổng số chuyến/tổng thời gian, không bảng nối Trip–Session; [gateway aggregate và ranking auto-accept đề xuất](docs/06-USER-DRIVER-ALIGNMENT.md). Chờ xác nhận phân công/contract với Driver. Chưa code.  
+**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline (độc lập); thống nhất D-016/D-021 và mapping với Driver để hoàn tất 00-004. D-019 ranking, offer/location/realtime chốt ở Phase 07–08.  
 **Nguồn trạng thái:** [ROADMAP](planning/ROADMAP.md). Chạy python3 scripts/progress.py để tính lại từ roadmap, cập nhật trang này sau mỗi task.
 
 | Phase | Nội dung | DONE/tổng | Trạng thái |
@@ -37,7 +37,7 @@
 
 ## Phụ thuộc / rủi ro mở (chưa xác định blocked task)
 - YSuperApp chưa có host contract/login; xây adapter/DEV trước, production auth integration sau.
-- BE dùng chung; D-015/D-017 đã chốt bởi Tân, D-016/D-018/D-019 PROPOSED. Gateway thật chưa có; cần thống nhất adapter assignment join (không có DriverSessionId trên Trip), owner/guard, mapping, auto-accept preference/ranking; Quyen commit chưa merge, diff shared files trước khi code.
+- BE dùng chung; D-015/D-017/D-020 đã chốt bởi Tân, D-018 SUPERSEDED, D-016/D-019/D-021 PROPOSED. Gateway thật chưa có; cần thống nhất active-trip lookup theo DriverId và aggregate theo cửa sổ phiên (không có DriverSessionId trên Trip hoặc bảng nối phiên), owner/guard, mapping, auto-accept preference/ranking; Quyen commit chưa merge, diff shared files trước khi code.
 - Provider bản đồ, payment, price/cancellation/promotions, store credentials/identifiers chưa chốt.
 - Chưa xác nhận deployment configuration/health hoặc quyền runtime của môi trường.
 - Chưa có ETA đáng tin cậy; không ước lượng dựa trên tỷ lệ task đơn thuần.

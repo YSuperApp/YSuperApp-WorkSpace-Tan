@@ -44,7 +44,7 @@
 
 ## Backend
 - Đặt customer domain theo cấu trúc hiện hành YMo_BE. Controller nhận DTO, Service nghiệp vụ, Repository truy cập dữ liệu, AppDbContext EF.
-- Customer/trip/quote/payment/rating là model đề xuất, dùng migration khi cần và được phối hợp; không tái tạo DriverAccount hay DriverSession. Ràng buộc: không đặt DriverSessionId trong Trip. Đề xuất TripAssignment tách riêng để nối Trip/Driver/DriverSession và đọc Gateway bằng join, cần thống nhất với Driver (D-017/D-018). Không thiết kế lại Driver. Auto-accept ranking D-019 và nhóm xe 4/7 theo docs/06-USER-DRIVER-ALIGNMENT.md.
+- Customer/trip/quote/payment/rating là model đề xuất, dùng migration khi cần và được phối hợp; không tái tạo DriverAccount hay DriverSession. Ràng buộc: không đặt DriverSessionId trong Trip. Không tạo bảng nối Trip–Session; phiên chỉ tổng số chuyến và thời gian. Tận dụng DriverSession và đề xuất gateway lấy active trips theo DriverId, tổng completed theo cửa sổ thời gian, phối hợp Quyen (D-017/D-020/D-021; D-018 superseded). Không thiết kế lại Driver. Auto-accept ranking D-019 và nhóm xe 4/7 theo docs/06-USER-DRIVER-ALIGNMENT.md.
 - Cấu hình CORS: BE đã có AllowedClientOrigins và ClientOriginMiddleware, URL allowlist chính xác. Bảo đảm Vercel DEV đúng origin và local dev được cấp phép theo môi trường. Không mở * hoặc bỏ auth.
 - Realtime: hub/group authorize customer/trip ownership, SignalR reconnect + snapshot API; event version/id để xử lý trùng/thứ tự, không phát thông tin khách hàng cho mọi client.
 - REST là nguồn trạng thái authoritative, server validate quote expiration, driver status, state transition, idempotency booking/payment; transaction + unique constraint/locking tránh double assignment. Tránh chia sẻ dữ liệu riêng tư ngoài chuyến đang được phép.

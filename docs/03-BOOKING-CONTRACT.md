@@ -18,7 +18,7 @@ Luồng bổ sung: denied GPS, địa chỉ không hợp lệ, quote hết hạn
 |---|---|---|
 | Searching | Đã tạo booking; tìm tài xế | Quote còn hiệu lực + phiên khách hàng; idempotency |
 | NoDriver | Hết thời gian tìm / không có tài xế | Chính sách retry / chọn lại xe |
-| DriverAssigned | Có tài xế hợp lệ, đang đến | Điều phối transaction; không có DriverSessionId trong Trip; link phiên qua assignment riêng (đề xuất) |
+| DriverAssigned | Có tài xế hợp lệ, đang đến | Điều phối transaction; không có DriverSessionId trong Trip; không tạo liên kết Trip–Session; kiểm tra phiên online qua DriverId |
 | DriverArrived | Tài xế đã đến | Driver được gán xác nhận theo quyền |
 | InProgress | Đã bắt đầu chuyến | Từ trạng thái hợp lệ, không do khách tự chuyển |
 | Completed | Kết thúc chuyến | Server chốt dữ liệu chuyến/giá phải trả |
@@ -42,8 +42,8 @@ Payment state **độc lập** với Trip state: Unpaid/Pending/Paid/Failed/Refu
 DTOs: dùng format/time/error naming hiện tại của repo; timestamp UTC ISO 8601, amount theo đơn vị rõ ràng (VND nếu local), lat/lng validate range, money BE decimal/integer phù hợp; không đưa field nhạy cảm ra client. Chốt OpenAPI/JSON mẫu và contract tests trước FE integration. Tránh expose user/driver IDs có thể dùng để query dữ liệu người khác.
 
 ## Phối hợp BE Driver (không sửa code người khác)
-Xem [đối chiếu code thực tế, quyết định và đề xuất D-015..D-019](06-USER-DRIVER-ALIGNMENT.md). Ưu tiên dùng code phiên/lock/gateway Driver có sẵn. Tân đã chốt Car4 4, Car7 7, không có DriverSessionId trên Trip; owner Trip/dispatch và liên kết assignment/gateway cần hai bên xác nhận; offer/timeout/realtime chi tiết ở Phase 07–08.
-- BE dev có IDriverTripGateway: ReadSessionAsync(driverId, sessionId), CountCompletedInPeriodAsync; comment hiện yêu cầu đọc authoritative Trips theo session và booking assignment lock cùng DriverProfiles row, require Active + IsOnline. Vì Trip không lưu DriverSessionId, đề xuất adapter join qua TripAssignment để giữ semantics hiện có; phối hợp sửa comment/DI nếu cần. Kiểm tra implementation mới nhất trước thiết kế.
+Xem [đối chiếu code thực tế, quyết định và đề xuất D-015..D-021](06-USER-DRIVER-ALIGNMENT.md). Ưu tiên dùng code phiên/lock/gateway Driver có sẵn. Tân đã chốt Car4 4, Car7 7, không có DriverSessionId trên Trip; không tạo bảng nối phiên; phiên chỉ tổng số chuyến/tổng thời gian; owner Trip/dispatch và gateway aggregate cần hai bên xác nhận; offer/timeout/realtime chi tiết ở Phase 07–08.
+- BE dev có IDriverTripGateway: ReadSessionAsync(driverId, sessionId), CountCompletedInPeriodAsync; comment hiện yêu cầu đọc authoritative Trips theo session và booking assignment lock cùng DriverProfiles row, require Active + IsOnline. Vì Trip không lưu DriverSessionId và không tạo bảng nối phiên, đề xuất adapter xác minh phiên theo driverId/sessionId, đọc chuyến chưa terminal theo DriverId và đếm completed theo cửa sổ tổng hợp phiên (xem quy ước Closing trong docs/06). Phiên đã đóng dùng tổng đã chốt; daily count từ Trips thật theo ngày. Phối hợp Quyen sửa comment/DI và chốt semantics, không tự đổi code. Kiểm tra implementation mới nhất trước thiết kế.
 - Thống nhất điều phối, session eligibility / heartbeat hiện có; quyền accept/reject, online/offline, location update, arrival/start/end/cancel; ai sở hữu endpoint và transaction.
 - Xe máy/ô tô 4 chỗ/7 chỗ: VehicleType hiện Motorcycle, Car. Car4 phải SeatCount=4, Car7 phải SeatCount=7; nhãn giữ 4/7 chỗ; không tự đổi enum/ID đã dùng.
 - Hợp đồng event: type, tripId, version hoặc sequence, time, tối thiểu fields; fan-out scoped; FE không tự set authoritative state.

@@ -23,6 +23,13 @@ Ghi nối tiếp theo ngày/phiên (Asia/Ho_Chi_Minh); không xóa historical fa
 - Đã sửa docs/06, architecture, scope, booking contract, AGENTS, ROADMAP, DECISIONS, PROGRESS và WORK-LOG; 00-004 vẫn IN_PROGRESS, 2/47 DONE. Không có thay đổi BE/FE/Driver hay kiểm thử runtime. Evidence: workspace revision chứa log.
 - Next: chốt shared contracts với Driver; Phase 07 chốt auto-accept preference/radius/tolerance và test dispatch. Không triển khai session field trực tiếp trên Trip.
 
+## 22/12/2026 — Đơn giản hóa tích hợp DriverSession (00-004)
+- Tân thông báo Quyen chỉ cần hiển thị tổng số chuyến và tổng thời gian phiên; không cần danh sách từng chuyến theo phiên. D-020 CONFIRMED (phạm vi do Tân thông báo), D-018 SUPERSEDED: bỏ đề xuất bảng TripAssignment để nối phiên, tiếp tục D-017.
+- Đối chiếu source Quyen: Entities/DriverSession.cs đã có CompletedTripCount/TotalOnlineSeconds/StartedAt/EndedAt; Interfaces/IDriverIntegrations.cs còn comment đọc Trip qua DriverSessionId; Services/DriverSessionService.cs giữ Closing tới khi không còn trip và lưu tổng khi finalize; DemoDriverTripGateway chỉ demo. Chưa sửa source Quyen.
+- D-021 PROPOSED: active trip theo DriverId, completed theo khoảng thời gian và snapshot phiên; số chuyến/ngày độc lập session counter, giữ khóa/heartbeat/Closing. Cần chốt biên đếm sau timeout và callback với Quyen; không yêu cầu lịch sử Trip theo phiên. Không đánh đồng cutoff thời gian online với thời điểm finalize.
+- Cập nhật docs/01, docs/02, docs/03, docs/06, AGENTS, DECISIONS, ROADMAP, PROGRESS, WORK-LOG. 00-004 vẫn IN_PROGRESS, 2/47 DONE; chỉ rà soát và cập nhật tài liệu, không sửa BE/FE/Driver, chưa build/test runtime.
+- Next: xác nhận D-016/D-021 với Driver và mapping; 00-003 độc lập. Phase 07 chốt gateway + ranking.
+
 ## Mẫu nhật ký phiên mới
 - Thời gian / Task ID / Status trước → sau:
 - Repo / branch / base HEAD:

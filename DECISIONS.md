@@ -19,7 +19,10 @@
 | D-015 | CONFIRMED | Giữ VehicleType/SeatCount: Car4 đúng SeatCount=4, Car7 đúng SeatCount=7; UI gọi xe 4/7 chỗ, không trừ/đổi sang 3/6 hay map 5 vào 4 | Tân xác nhận 22/12/2026; thông báo Driver; [chi tiết](docs/06-USER-DRIVER-ALIGNMENT.md) |
 | D-016 | PROPOSED | Tân sở hữu lõi Trip/dispatch, Quyen sở hữu Driver/domain và endpoint Driver, shared files review tuần tự | [Phân công](docs/06-USER-DRIVER-ALIGNMENT.md), chờ hai bên |
 | D-017 | CONFIRMED | **Trip không có DriverSessionId**; không thêm trường session tương đương vào Trip/Trip DTO User | Tân xác nhận 22/12/2026; [chi tiết](docs/06-USER-DRIVER-ALIGNMENT.md) |
-| D-018 | PROPOSED | TripAssignment tách riêng liên kết TripId/DriverId/DriverSessionId; gateway đọc join, cùng driver lock/heartbeat guard, Closing chờ trip terminal + TripSettled sau commit | [Phối hợp Driver](docs/06-USER-DRIVER-ALIGNMENT.md), chưa xác nhận Quyen |
+| D-018 | SUPERSEDED | TripAssignment tách riêng liên kết TripId/DriverId/DriverSessionId; gateway đọc join, cùng driver lock/heartbeat guard, Closing chờ trip terminal + TripSettled sau commit | Đề xuất cũ, bị thay thế bởi D-020/D-021; không triển khai bảng nối phiên |
 | D-019 | PROPOSED | Auto-accept lọc eligibility + preference trước, gần pickup nhất (nhóm ETA/distance), ít completed hôm nay, rating cao, random tie; MVP dùng số chuyến thay doanh thu | Thứ tự Tân tham khảo, [phương án](docs/06-USER-DRIVER-ALIGNMENT.md) cần chốt có cấu hình ở Phase 07 |
+
+| D-020 | CONFIRMED | Phiên chỉ hiện tổng số chuyến đã hoàn thành và tổng thời gian; không thống kê danh sách chuyến theo phiên, không tạo bảng nối Trip–Session (kể cả TripAssignment chỉ để nối phiên). DriverSessionId không nằm trong Trip. | Tân thông báo phạm vi Quyen ngày 22/12/2026; thay thế D-018 |
+| D-021 | PROPOSED | Gateway dùng DriverId để kiểm tra chuyến chưa terminal, đếm completed theo cửa sổ phiên/ ngày; lưu tổng khi finalize, giữ Closing và khóa hiện có; thời gian online độc lập biên đếm khi hoàn thành sau timeout. Không join bảng nối. | [Chi tiết kỹ thuật](docs/06-USER-DRIVER-ALIGNMENT.md), chờ phối hợp Quyen |
 
 Thêm mỗi quyết định theo ID tăng dần; ghi ngày, người xác nhận, ảnh hưởng/phạm vi và tài liệu/Task ID liên quan. Không xóa lịch sử quyết định.
