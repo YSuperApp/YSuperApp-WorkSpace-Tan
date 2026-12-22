@@ -1,0 +1,13 @@
+# Workspace is for project coordination, not nested checked-out repos or secrets
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/
+bin/
+obj/
+dist/
+YMo-BE/
+YMo-FE-User/
+YMo-FE-Driver/

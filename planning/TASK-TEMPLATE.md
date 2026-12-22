@@ -1,0 +1,17 @@
+# Task [PHASE-NNN] — [Tên]
+- Phase:
+- Owner/phạm vi: FE | BE | Workspace | phối hợp Driver
+- Trạng thái: TODO | IN_PROGRESS | BLOCKED | DONE
+- Phụ thuộc:
+- Repo/branch/HEAD trước khi sửa:
+- Bắt đầu (Asia/Ho_Chi_Minh):
+- Mục tiêu & ngoài phạm vi:
+- Contract/API liên quan:
+- Acceptance criteria (checklist):
+  - [ ] ...
+- File/module dự kiến (không khóa cấu trúc FE):
+- Cách kiểm thử: lệnh, dữ liệu test, môi trường, expected result
+- Kết quả thực tế: test pass/fail, log không chứa PII, commit/PR, deploy SHA
+- Blocker & người/việc cần unblock:
+- Next action:
+- Hoàn thành lúc:
