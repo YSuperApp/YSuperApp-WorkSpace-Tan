@@ -17,6 +17,12 @@ Ghi nối tiếp theo ngày/phiên (Asia/Ho_Chi_Minh); không xóa historical fa
 - Kết quả: source review, không chạy build/test/DEV endpoint. Chưa chốt 00-004. Bước kế: Tân/Driver xác nhận, tiếp tục task 00-003 độc lập; không sửa shared files khi chưa đồng bộ dev.
 - Bằng chứng commit: workspace revision chứa log này; link tài liệu có source refs.
 
+## 22/12/2026 — Quy tắc xe, Trip và auto-accept
+- Tân chốt Car4 đúng SeatCount=4, Car7 đúng SeatCount=7, gọi xe 4/7 chỗ; bỏ DriverSessionId trực tiếp khỏi Trip. D-015/D-017 CONFIRMED bởi Tân; D-016 ownership chờ hai bên; D-018 assignment riêng + Gateway join và D-019 ưu tiên auto-accept đề xuất, không coi Quyen đã xác nhận.
+- Đề xuất auto-accept: eligibility/pref trước; nhóm gần pickup nhất (ETA hoặc khoảng cách, tolerance cấu hình), số completed trong ngày ít hơn, rating cao hơn, random tie; ưu tiên số chuyến thay doanh thu giai đoạn MVP.
+- Đã sửa docs/06, architecture, scope, booking contract, AGENTS, ROADMAP, DECISIONS, PROGRESS và WORK-LOG; 00-004 vẫn IN_PROGRESS, 2/47 DONE. Không có thay đổi BE/FE/Driver hay kiểm thử runtime. Evidence: workspace revision chứa log.
+- Next: chốt shared contracts với Driver; Phase 07 chốt auto-accept preference/radius/tolerance và test dispatch. Không triển khai session field trực tiếp trên Trip.
+
 ## Mẫu nhật ký phiên mới
 - Thời gian / Task ID / Status trước → sau:
 - Repo / branch / base HEAD:

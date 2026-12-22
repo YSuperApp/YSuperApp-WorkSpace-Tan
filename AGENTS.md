@@ -25,7 +25,7 @@
 - Giữ ASP.NET Core .NET 8, EF Core/PostgreSQL, conventions và namespace YMo_BE; Controller → Service → Repository → AppDbContext.
 - Ưu tiên file mới và API khách hàng tại Controllers/Customers, DTO/Entity/Interface/Service/Repository/Configuration theo cấu trúc hiện hành; không tái cấu trúc module Driver.
 - BE quyết định giá/chuyến đi/trạng thái, customer ownership, role/scope; API must authorize và validate. Không tin giá, quyền, tài xế hoặc trạng thái do client tự khai báo. Idempotency cho đặt xe/thanh toán, xử lý cạnh tranh nhận chuyến, webhook theo provider, audit/log không chứa secrets.
-- Tích hợp IDriverTripGateway, khóa và phiên tài xế theo hợp đồng đã thống nhất; không viết lại luồng Driver.
+- Tích hợp IDriverTripGateway, khóa và phiên tài xế theo hợp đồng đã thống nhất; không viết lại luồng Driver. Ràng buộc Tân chốt: Car4 đúng SeatCount=4, Car7 đúng SeatCount=7 và nhãn 4/7 chỗ; không thêm DriverSessionId trực tiếp vào Trip (kể cả nullable), Trip DTO User. Đọc D-015..D-019 và docs/06-USER-DRIVER-ALIGNMENT.md trước booking/dispatch; TripAssignment và auto-accept ranking là đề xuất cần phối hợp Driver, chưa tự ý triển khai shared schema.
 - Thêm migration tiến tới, kiểm tra dev/migration của đồng nghiệp, không đổi schema destructive hay chạy migration DB thật ngoài phạm vi được phép.
 
 ## 5. Quy tắc thực thi và báo cáo

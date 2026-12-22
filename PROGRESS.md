@@ -1,9 +1,9 @@
 # YMo User — Tiến độ dự án
 
-**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — đối chiếu User–Driver  
+**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — cập nhật quy tắc loại xe, Trip và auto-accept  
 **Tiến độ checklist:** 2/47 task DONE (4.3% số lượng task, không phải phần trăm khối lượng/thời gian).  
-**Đang làm thực tế:** 00-004 IN_PROGRESS — đã review source BE dev/Tan/Quyen và FE Driver; lập [đề xuất 3 điểm cần thống nhất](docs/06-USER-DRIVER-ALIGNMENT.md), chờ xác nhận Tân/Driver. Chưa code.  
-**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline (độc lập); chốt D-015..D-017 giữa Tân/Driver để hoàn tất 00-004. Offer/location/realtime chốt ở Phase 07–08.  
+**Đang làm thực tế:** 00-004 IN_PROGRESS — Tân chốt Car4=4, Car7=7 và Trip không chứa DriverSessionId; lập [assignment riêng và ranking auto-accept đề xuất](docs/06-USER-DRIVER-ALIGNMENT.md). Chờ xác nhận phân công/contract với Driver. Chưa code.  
+**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline (độc lập); thống nhất D-016/D-018 và mapping với Driver để hoàn tất 00-004. D-019 ranking, offer/location/realtime chốt ở Phase 07–08.  
 **Nguồn trạng thái:** [ROADMAP](planning/ROADMAP.md). Chạy python3 scripts/progress.py để tính lại từ roadmap, cập nhật trang này sau mỗi task.
 
 | Phase | Nội dung | DONE/tổng | Trạng thái |
@@ -37,7 +37,7 @@
 
 ## Phụ thuộc / rủi ro mở (chưa xác định blocked task)
 - YSuperApp chưa có host contract/login; xây adapter/DEV trước, production auth integration sau.
-- BE dùng chung; D-015..D-017 đang PROPOSED. Driver SeatCount chưa có quy ước rõ; gateway thật chưa có; cần thống nhất owner/guard/session, Quyen commit chưa merge, diff shared files trước khi code.
+- BE dùng chung; D-015/D-017 đã chốt bởi Tân, D-016/D-018/D-019 PROPOSED. Gateway thật chưa có; cần thống nhất adapter assignment join (không có DriverSessionId trên Trip), owner/guard, mapping, auto-accept preference/ranking; Quyen commit chưa merge, diff shared files trước khi code.
 - Provider bản đồ, payment, price/cancellation/promotions, store credentials/identifiers chưa chốt.
 - Chưa xác nhận deployment configuration/health hoặc quyền runtime của môi trường.
 - Chưa có ETA đáng tin cậy; không ước lượng dựa trên tỷ lệ task đơn thuần.

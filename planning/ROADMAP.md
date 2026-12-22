@@ -11,7 +11,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | 00-001 | Rà soát source và nhánh | Workspace | — | DONE | Snapshot repo/HEAD, convention BE, boundaries FE/Driver; docs/01-PROJECT-SCOPE.md |
 | 00-002 | Tạo bộ tài liệu, roadmap, thương hiệu | Workspace | 00-001 | DONE | Workspace chứa AGENTS, architecture, contracts DRAFT, roadmap, log/report, logo đúng YMo |
 | 00-003 | Xác minh môi trường triển khai DEV | FE+BE | 00-001 | TODO | Xác minh branch mapping, local build baseline, Render /health và Vercel smoke, ghi SHA/kết quả |
-| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | IN_PROGRESS | Đã review source và lập [đề xuất 3 điểm cần chốt](../docs/06-USER-DRIVER-ALIGNMENT.md); chờ Tân/Driver xác nhận loại xe, owner Trip/dispatch, DriverSession binding; offer/location/realtime hoãn Phase 07–08; không sửa Driver ngoài scope |
+| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | IN_PROGRESS | Tân chốt Car4=4/Car7=7 và Trip không có DriverSessionId; chờ hai bên thống nhất owner Trip/dispatch + cách nối phiên (assignment riêng đề xuất); ranking auto-accept D-019/offer/location/realtime ở Phase 07–08; [contract](../docs/06-USER-DRIVER-ALIGNMENT.md) |
 
 ## Phase 01 — Nền tảng FE universal
 
@@ -52,7 +52,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 05-001 | Vehicle service contract và giá cước | BE + phối hợp | 00-004;04-002 | TODO | Thống nhất motorcycle/car4/car7 eligibility & fare rules; không sửa enum Driver tùy tiện |
+| 05-001 | Vehicle service contract và giá cước | BE + phối hợp | 00-004;04-002 | TODO | Mapping Car4 đúng SeatCount=4, Car7 đúng SeatCount=7; test giá trị 5/null bị loại khỏi 2 nhóm, nhóm Bike & fare rules; không sửa enum Driver tùy tiện |
 | 05-002 | Quote API authoritative | BE | 05-001 | TODO | quoteId/service/amount/currency/expiration; validation & TTL, regression |
 | 05-003 | UI chọn loại xe/quote | FE | 05-002;04-003 | TODO | 3 dịch vụ theo availability, giá/ETA, no service/stale quote/errors |
 | 05-004 | Quote integration tests trên DEV | FE+BE | 05-003 | TODO | FE→BE thật, server validates/tampered amount/TTL; Render/Vercel evidence |
@@ -61,7 +61,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | TODO | Migration safe, ownership, state + version, DriverSessionId contract |
+| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | TODO | Migration safe, ownership, state + version; Trip schema/DTO không có DriverSessionId; assignment link ngoài Trip nếu chốt D-018 |
 | 06-002 | Create/active/detail/cancel API | BE | 06-001 | TODO | Idempotent create; quote expiry; concurrency/authorization; restore active booking |
 | 06-003 | Xác nhận booking, phương thức thanh toán/ưu đãi | FE+BE | 05-004;06-001 | TODO | Chốt payment/promo scope; UI không công bố tính năng chưa có; server validation |
 | 06-004 | Đặt xe FE và API E2E | FE+BE | 06-002;06-003;02-003 | TODO | Double-click/mất mạng/app resume; pending status; DEV evidence |
@@ -70,8 +70,8 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | TODO | Eligibility, location, lock DriverProfiles/DriverSessionId, shared responsibilities thống nhất |
-| 07-002 | Dispatch orchestration/idempotent assignment | BE + phối hợp | 07-001;06-002 | TODO | Lock race, accept/reject/timeout, no double assignment; integration tests với Driver |
+| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | TODO | Eligibility, location, same DriverProfiles lock, assignment link ngoài Trip, gateway join và shared responsibilities thống nhất; auto-accept ranking D-019 chốt với Driver |
+| 07-002 | Dispatch orchestration/idempotent assignment | BE + phối hợp | 07-001;06-002 | TODO | Lock race, accept/reject/timeout, no double assignment; auto-accept: near-tier → completed today ASC → rating DESC → random tie; test và tích hợp Driver |
 | 07-003 | Tìm kiếm, không có tài xế, retry/đổi xe/hủy | FE | 07-002;06-004 | TODO | Searching UI, no driver timeout, retry/quote refresh, cancel; không giả thành công |
 | 07-004 | Customer ↔ Driver dispatch DEV UAT | FE+BE + phối hợp | 07-003 | TODO | Tài xế test hợp lệ, assign/timeout/cancel, hai phía thống nhất dữ liệu; bằng chứng thực |
 

@@ -30,7 +30,7 @@ YSuperApp là nền tảng nhiều mini app. Mini app ưu tiên đầu tiên là
 - FE repo Expo starter (src/app/index.tsx, explore.tsx, AGENTS.md); package.json: Expo ~58.1.4, RN 0.88.2, React 19.3, Expo Router, RN Web; app.json web.output = server, chưa xác minh cấu hình deploy. Kiểm tra version thực tế trước khi cài thêm dependency.
 - BE README convention: Controllers/Customers, Drivers, Admin; DTOs, Entities, Data/Configurations, Services, Interfaces, Repositories, Hubs, Middlewares, Migrations. .NET 8, EF Core, Npgsql PostgreSQL, SignalR.
 - Trong dev đã có DriverAccount/Profile/Vehicle/Documents/Session và tài xế/admin JWT scheme; Customers mới .gitkeep; IDriverTripGateway đang có implementation UnavailableDriverTripGateway (Quyen có demo gateway riêng). Xác thực trạng thái mới nhất trước khi xây booking thật.
-- Enum Driver VehicleType mới Motorcycle/Car; cần thống nhất cách xác định 4/7 chỗ, không thay đổi giá trị đang dùng tùy tiện.
+- Enum Driver VehicleType hiện Motorcycle/Car; Tân chốt Car4 = SeatCount 4, Car7 = SeatCount 7, label 4/7 chỗ. Không đổi enum/schema Driver hoặc map SeatCount 5 vào Car4. Trip không có DriverSessionId; cách nối phiên ngoài Trip và ưu tiên auto-accept xem docs/06-USER-DRIVER-ALIGNMENT.md.
 - So sánh dev...Quyen lúc khảo sát: Quyen trước 1 commit, khác Program.cs, Services/DemoDriverTripGateway.cs, Services/DriverSessionService.cs, appsettings.json, compose.yaml. Chỉ là snapshot, không mặc nhiên còn đúng.
 - Render: https://ymo-be-devt.onrender.com/ ; FE Vercel: https://ymo-fe-user.vercel.app/ . Chưa xác minh health/smoke, build hay deployment mapping.
 
