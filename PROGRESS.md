@@ -1,9 +1,9 @@
 # YMo User — Tiến độ dự án
 
-**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — khởi tạo workspace  
+**Cập nhật:** 22/12/2026 (Asia/Ho_Chi_Minh) — đối chiếu User–Driver  
 **Tiến độ checklist:** 2/47 task DONE (4.3% số lượng task, không phải phần trăm khối lượng/thời gian).  
-**Đang làm thực tế:** chưa bắt đầu coding, phase 00 còn kiểm chứng môi trường và contract.  
-**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline, 00-004 thống nhất Customer–Driver; sau đó Phase 01.  
+**Đang làm thực tế:** 00-004 IN_PROGRESS — đã review source BE dev/Tan/Quyen và FE Driver; lập [đề xuất 3 điểm cần thống nhất](docs/06-USER-DRIVER-ALIGNMENT.md), chờ xác nhận Tân/Driver. Chưa code.  
+**Tiếp theo:** 00-003 xác minh Render/Vercel + build baseline (độc lập); chốt D-015..D-017 giữa Tân/Driver để hoàn tất 00-004. Offer/location/realtime chốt ở Phase 07–08.  
 **Nguồn trạng thái:** [ROADMAP](planning/ROADMAP.md). Chạy python3 scripts/progress.py để tính lại từ roadmap, cập nhật trang này sau mỗi task.
 
 | Phase | Nội dung | DONE/tổng | Trạng thái |
@@ -37,7 +37,7 @@
 
 ## Phụ thuộc / rủi ro mở (chưa xác định blocked task)
 - YSuperApp chưa có host contract/login; xây adapter/DEV trước, production auth integration sau.
-- BE dùng chung; cần chốt Driver contract và diff migration/shared files trước 00-004/07.
+- BE dùng chung; D-015..D-017 đang PROPOSED. Driver SeatCount chưa có quy ước rõ; gateway thật chưa có; cần thống nhất owner/guard/session, Quyen commit chưa merge, diff shared files trước khi code.
 - Provider bản đồ, payment, price/cancellation/promotions, store credentials/identifiers chưa chốt.
 - Chưa xác nhận deployment configuration/health hoặc quyền runtime của môi trường.
 - Chưa có ETA đáng tin cậy; không ước lượng dựa trên tỷ lệ task đơn thuần.

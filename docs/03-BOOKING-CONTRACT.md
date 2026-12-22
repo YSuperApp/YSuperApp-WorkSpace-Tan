@@ -42,6 +42,7 @@ Payment state **độc lập** với Trip state: Unpaid/Pending/Paid/Failed/Refu
 DTOs: dùng format/time/error naming hiện tại của repo; timestamp UTC ISO 8601, amount theo đơn vị rõ ràng (VND nếu local), lat/lng validate range, money BE decimal/integer phù hợp; không đưa field nhạy cảm ra client. Chốt OpenAPI/JSON mẫu và contract tests trước FE integration. Tránh expose user/driver IDs có thể dùng để query dữ liệu người khác.
 
 ## Phối hợp BE Driver (không sửa code người khác)
+Xem [đối chiếu code thực tế và 3 quyết định đề xuất D-015..D-017](06-USER-DRIVER-ALIGNMENT.md). Ưu tiên dùng code phiên/lock/gateway Driver có sẵn. Chốt loại xe, owner Trip/dispatch và DriverSession trước; offer/timeout/realtime chi tiết để Phase 07–08. Chưa có xác nhận hai bên, không coi draft là contract chính thức.
 - BE dev có IDriverTripGateway: ReadSessionAsync(driverId, sessionId), CountCompletedInPeriodAsync; comment yêu cầu đọc authoritative Trips với DriverSessionId và booking assignment lock cùng DriverProfiles row, require Active + IsOnline. Kiểm tra implementation mới nhất trước thiết kế.
 - Thống nhất điều phối, session eligibility / heartbeat hiện có; quyền accept/reject, online/offline, location update, arrival/start/end/cancel; ai sở hữu endpoint và transaction.
 - Xe máy/ô tô 4 chỗ/7 chỗ: VehicleType hiện Motorcycle, Car. Cần thống nhất dữ liệu capacity/serviceType đủ rõ, không tự đổi enum/ID đã dùng.

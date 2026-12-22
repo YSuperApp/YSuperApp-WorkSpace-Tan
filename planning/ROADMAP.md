@@ -11,7 +11,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | 00-001 | Rà soát source và nhánh | Workspace | — | DONE | Snapshot repo/HEAD, convention BE, boundaries FE/Driver; docs/01-PROJECT-SCOPE.md |
 | 00-002 | Tạo bộ tài liệu, roadmap, thương hiệu | Workspace | 00-001 | DONE | Workspace chứa AGENTS, architecture, contracts DRAFT, roadmap, log/report, logo đúng YMo |
 | 00-003 | Xác minh môi trường triển khai DEV | FE+BE | 00-001 | TODO | Xác minh branch mapping, local build baseline, Render /health và Vercel smoke, ghi SHA/kết quả |
-| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | TODO | Review contract, enum/capacity/eligibility/assignment/session/ownership; ghi quyết định và dependencies; không sửa Driver ngoài scope |
+| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | IN_PROGRESS | Đã review source và lập [đề xuất 3 điểm cần chốt](../docs/06-USER-DRIVER-ALIGNMENT.md); chờ Tân/Driver xác nhận loại xe, owner Trip/dispatch, DriverSession binding; offer/location/realtime hoãn Phase 07–08; không sửa Driver ngoài scope |
 
 ## Phase 01 — Nền tảng FE universal
 
