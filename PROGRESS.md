@@ -2,6 +2,8 @@
 
 Cập nhật 23/12/2026 (Asia/Ho_Chi_Minh). **13/47 DONE; 1 IN_PROGRESS; 1 BLOCKED; 32 TODO.** Số lượng task, không phải khối lượng/thời gian.
 
+**Checkpoint mới 03-003 (23/12):** FE dev2a5fe36/Vercel SUCCESS. Bản tìm theo từng ký tự (2+, debounce 300ms), GPS 1 chạm trực tiếp không reverse;95/95 node tests + lint/typecheck/web export + browser fixture320/768/1440 PASS. D-041: owner duyệt key backend 3 API, Render CustomerPlaces__ApiKey override riêng (không đổi Dispatch/Driver), re-deploy Live. Public Vercel tìm “Đại học F” → “Đại học FPT Hồ Chí Minh”, chọn FPT/Tôn Đức Thắng ở 2 ô và /booking selected stops PASS với API thật. Live reverse/map-pin và native device UAT chưa thực hiện, 03-003 IN_PROGRESS, 13/47 DONE. Bằng chứng WORK-LOG; checkpoint trước bên dưới là lịch sử.
+
 FE Home hiện đã push và phát hành **dev0e6e1e6**, Vercel3bEVEU9Uarkb6gn2nUn3DVvPhC7n Ready/Current.30 local checks và kiểm tra trực tiếp public5 widths PASS; API thật vẫn503, UX lỗi/GPS tọa độ mô phỏng/nhập tay→booking PASS. Không mock hoặc Google-success claim. [Báo cáo phát hành](reports/2026-12-23-FE-HOME-PUBLICATION.md).
 
 Hiện tại **03-003: Places đã bật trên Render theo duyệt mới**. BE dev85bd98f Live,102 Places/privacy +71 auth checks PASS. Đã bỏ override key Customer do agent tạo, dùng đúng Dispatch key owner vừa thêm; kiểm tra mới dep-dclms8flot8c73fr7rq0 xác nhận cùng Billing requirement. Gọi Google từ Render xác nhận Geocoding BILLING_REQUIRED và autocomplete403 chưa phân loại; lookup client trả503 an toàn. FE5c15fb7 Vercel Ready,27 tests và Web/iOS/Android export PASS. Chưa Google live acceptance; không thay Billing/key restrictions. [Bằng chứng](reports/2026-12-23-PLACES-SEARCH.md).
