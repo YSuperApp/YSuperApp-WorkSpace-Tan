@@ -1,0 +1,15 @@
+{
+  "sourceBase": "d11e3f1",
+  "implementedCommit": "fd2ef7ab240d0c2586452e638ac46f5f83ef029c",
+  "note": "Exports include final shared/native source; later edits only web-specific navigation and docs/tests. Not native installation proof.",
+  "bundles": {
+    "android": {
+      "bundle": "_expo/static/js/android/entry-4a55e78a172de631c32451d6981ffc2f.hbc",
+      "bytes": 2948611
+    },
+    "ios": {
+      "bundle": "_expo/static/js/ios/entry-3bb1a2c769454a47b678d752679efe8c.hbc",
+      "bytes": 2579921
+    }
+  }
+}

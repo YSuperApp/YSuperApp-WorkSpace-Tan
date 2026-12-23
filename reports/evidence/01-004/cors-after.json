@@ -1,0 +1,41 @@
+{
+  "deploy": "dep-dcl29bc0916s73ch9akg",
+  "backendCommit": "1cd5714193982d2c3f56f438cbe1bf4b17086b03",
+  "preservedKeys": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "addedKey": 5,
+  "checks": [
+    {
+      "path": "/health",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "method": "GET",
+      "status": 200,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/driver/profile",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "method": "OPTIONS",
+      "status": 204,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/driver/profile",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "method": "GET",
+      "status": 401,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/driver/profile",
+      "origin": "https://untrusted.invalid",
+      "method": "GET",
+      "status": 403,
+      "allowOrigin": null
+    }
+  ]
+}

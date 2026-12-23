@@ -1,0 +1,83 @@
+{
+  "time": "2026-12-22T09:08:02.491Z",
+  "commit": "3d6252ac12d83fa1e538f4e0aaecd79717bbfbe9",
+  "deployment": "dep-dcl3qqvlk1mc73f415pg",
+  "mode": "Development server-gated session enabled; all issued verification tokens revoked",
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "valid DEV login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "login no-store",
+      "passed": true
+    },
+    {
+      "name": "FE CORS on login",
+      "passed": true
+    },
+    {
+      "name": "grant contract",
+      "passed": true
+    },
+    {
+      "name": "short bounded expiry",
+      "passed": true
+    },
+    {
+      "name": "authenticated identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "server identity matches grant",
+      "passed": true
+    },
+    {
+      "name": "Customer bearer denied Driver",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "re-login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "old session revoked by re-login",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "new session active",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "logout",
+      "passed": true,
+      "status": 204
+    },
+    {
+      "name": "logged-out token denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "wrong credential denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "spoofed role rejected",
+      "passed": true,
+      "status": 400
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "task": "03-001",
+  "date": "2026-12-23",
+  "source": "Existing signed-in VIETMAP Console tab; overview and expanded per-API quota table",
+  "accountType": "Trial",
+  "limits": {
+    "autocomplete": {
+      "perMinute": 200,
+      "perDay": null,
+      "status": "on"
+    },
+    "route": {
+      "perMinute": 200,
+      "perDay": 1500
+    },
+    "reverse": {
+      "perMinute": 200,
+      "perDay": 1500
+    },
+    "place": {
+      "perMinute": 100,
+      "perDay": 1500
+    },
+    "tile": {
+      "status": "off"
+    }
+  },
+  "notes": [
+    "Actual account shows1500/day instead of500/day in public Trial documentation.",
+    "No payment, upgrade, quota change or key rotation performed.",
+    "No keys, credentials, personal names or account identifiers included.",
+    "Owner provisioned Services key directly into ignored BE configuration; never copied from browser/chat.",
+    "First CLI invocation stopped locally before any HTTP request: quoted key not supported by initial parser. Matching quotes now supported and regression-tested.",
+    "Exactly three subsequent provider requests passed; no retries, Tile calls, paid fallback or provider account upgrade.",
+    "Quota figures are the pre-smoke Console snapshot; post-smoke transaction balance was not re-read.",
+    "Results prove response contract for one public-landmark fixture, not countrywide accuracy, road legality or ETA quality."
+  ],
+  "verification": {
+    "offlineSelfTest": "PASS (including quoted configuration regression)",
+    "javascriptSyntax": "PASS",
+    "privateConfigIgnoredByGit": true,
+    "liveProviderRequests": 3,
+    "mapRender": "NOT_RUN",
+    "nativeBuild": "NOT_RUN",
+    "liveResult": "PASS",
+    "checks": [
+      {
+        "case": "autocomplete",
+        "status": "PASS",
+        "suggestions": 7
+      },
+      {
+        "case": "car",
+        "status": "PASS",
+        "distanceMeters": 705.7,
+        "durationMilliseconds": 115927,
+        "geometryPoints": 12
+      },
+      {
+        "case": "motorcycle",
+        "status": "PASS",
+        "distanceMeters": 679.7,
+        "durationMilliseconds": 151446,
+        "geometryPoints": 11
+      }
+    ]
+  },
+  "blockers": [
+    "Tile disabled on Trial; no free basemap entitlement verified.",
+    "Expo58 native compatibility not verified."
+  ],
+  "quotaSnapshotBeforeSmoke": {
+    "totalTransactions": 60000,
+    "usedTransactions": 0,
+    "availableTransactions": 60000
+  },
+  "lifecycle": {
+    "status": "HISTORICAL_DISCONTINUED",
+    "reason": "Owner selected Google Maps and requested removal of VIETMAP on2026-12-23",
+    "standaloneScriptRemoved": true,
+    "privateKeyFileRemoved": true
+  }
+}

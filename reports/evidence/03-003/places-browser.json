@@ -1,0 +1,24 @@
+{
+  "mode": "synthetic-api-gps-fixtures",
+  "liveGoogle": false,
+  "results": [
+    {
+      "width": 320,
+      "searchCalls": 2,
+      "detailCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "searchCalls": 2,
+      "detailCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "searchCalls": 2,
+      "detailCalls": 2,
+      "passed": true
+    }
+  ]
+}

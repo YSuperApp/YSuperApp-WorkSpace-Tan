@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-23",
+  "tasks": {
+    "03-001": "DONE (provider spike and selection only)",
+    "03-002": "BLOCKED (real map/billing and native device verification)"
+  },
+  "fe": {
+    "branch": "dev",
+    "commit": "cf46a1b3260013cd3cca97dd56e5b066a86a53d4",
+    "pushed": false,
+    "deployed": false,
+    "ownerChangesPreserved": [
+      "app.json",
+      ".claude/settings.json"
+    ]
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "focusedNodeTests": {
+      "total": 19,
+      "passed": 19
+    },
+    "browserFixtures": {
+      "mode": "intercepted-sdk-and-location-fixtures",
+      "liveGoogleRequests": 0,
+      "checks": [
+        "denied-fallback-and-draft-unchanged",
+        "denied-manual-address-edit",
+        "denied-four-responsive-widths",
+        "map-click-marker-fixture",
+        "granted-fallback-and-draft-unchanged",
+        "granted-manual-address-edit",
+        "granted-four-responsive-widths",
+        "network-failure-fallback-and-draft-unchanged",
+        "network-failure-manual-address-edit",
+        "network-failure-four-responsive-widths",
+        "timeout-fallback-and-draft-unchanged",
+        "timeout-manual-address-edit",
+        "timeout-four-responsive-widths",
+        "unavailable-fallback-and-draft-unchanged",
+        "unavailable-manual-address-edit",
+        "unavailable-four-responsive-widths"
+      ],
+      "status": "PASS"
+    },
+    "bookingBrowser": {
+      "sizes": [
+        "desktop",
+        "desktop-small",
+        "tablet",
+        "mobile",
+        "narrow",
+        "dark"
+      ],
+      "result": "PASS",
+      "googleSdk": "INTERCEPTED_FIXTURE"
+    },
+    "exports": {
+      "web": "PASS",
+      "androidHermesBundle": "PASS",
+      "iosHermesBundle": "PASS",
+      "signedNativeBuild": "NOT_RUN",
+      "deviceUat": "NOT_RUN"
+    },
+    "stagedSecretScan": "PASS",
+    "ownerAppJsonByteHash": "UNCHANGED"
+  },
+  "realGoogle": {
+    "overall": "SDK_NOT_VERIFIED_FOR_CURRENT_KEY",
+    "browserAttempts": 3,
+    "sdkScriptRequestsPerAttempt": 1,
+    "lastDiagnostic": {
+      "mode": "real-google-js",
+      "mapScriptRequests": 1,
+      "locationFixture": "public-landmark-synthetic",
+      "errors": [
+        "error:Permission Denied."
+      ],
+      "checks": [
+        "no-location-request-before-click"
+      ],
+      "network": [
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps/api/js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/main.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps/api/mapsjs/gen_204",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/map.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/common.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/util.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/log.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps-api-v3/api/js/66/13d/intl/vi_ALL/onion.js",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/maps/api/js/StaticMapService.GetMapImage",
+          "status": 200
+        },
+        {
+          "host": "maps.googleapis.com",
+          "path": "/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo",
+          "status": 200
+        }
+      ],
+      "diagnostics": {
+        "mapsLoaded": true,
+        "mapClass": "function",
+        "mapChildren": 1
+      },
+      "status": "FAIL",
+      "failure": "REAL_MAP_NOT_READY"
+    },
+    "cloudInspection": {
+      "project": "ymo-development",
+      "mapsJavaScriptEnabled": true,
+      "webKeyApiAllowlist": [
+        "Maps JavaScript API",
+        "Places API (New)"
+      ],
+      "mapsConsoleDestination": "Create a billing account",
+      "billingFormSubmitted": false,
+      "keyValuesRevealed": false,
+      "quotaChanged": false
+    },
+    "notes": [
+      "First browser attempt ended before SDK readiness due to a harness wait race; corrected before subsequent diagnostics.",
+      "Subsequent attempts: SDK resources HTTP200 but Permission Denied; never claim map rendered.",
+      "No assumption that SDK downloads equal billable map loads or zero cost.",
+      "No route/Places requests, billing creation or paid fallback performed."
+    ]
+  },
+  "privacy": {
+    "locationData": "public-landmark test fixtures only",
+    "backgroundLocation": false,
+    "persistedCoordinates": false,
+    "automaticPickupChange": false
+  },
+  "next": [
+    "Owner decides whether to link Billing directly in Cloud, or keep real map tests paused.",
+    "Verify application restrictions for Web/Android/iOS, actual quota and key configuration in deployment before live UAT.",
+    "Run explicit real Google smoke again only after project readiness; native development build/device tests still required."
+  ],
+  "retryAfterOwnerRequest": {
+    "request": "Thử lại đi",
+    "result": "BLOCKED",
+    "applicationAttempts": 2,
+    "firstApplicationResult": "Permission Denied plus a local500 response",
+    "lastApplicationDiagnostic": {
+      "mode": "real-google-js",
+      "mapScriptRequests": 0,
+      "locationFixture": "public-landmark-synthetic",
+      "errors": [
+        "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "checks": [],
+      "network": [
+        {
+          "host": "localhost",
+          "path": "/booking",
+          "status": 500
+        }
+      ],
+      "status": "FAIL",
+      "failure": "locator.waitFor: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Xác nhận đặt xe', exact: true }) to be visible\u001b[22m\n"
+    },
+    "isolatedCurrentKeyProbe": {
+      "mode": "isolated-key-probe",
+      "origin": "http://localhost:8086",
+      "sdkRequests": 1,
+      "errors": [
+        "Permission Denied."
+      ],
+      "keyValuesRecorded": false,
+      "sdkState": "auth-failure",
+      "result": "BLOCKED"
+    },
+    "additionalBlocker": {
+      "localHttpStatus": 500,
+      "source": "Concurrent home UI work",
+      "missingAsset": "assets/home/hero-wave.svg",
+      "ownerSourceModifiedByThisRetry": false
+    },
+    "notes": [
+      "Isolated probe reads current .env.local directly in memory, bypassing Metro configuration cache; same localhost origin.",
+      "No Billing/permission/quota mutation; earlier Cloud Billing prompt remains historical evidence, not freshly re-verified by this retry.",
+      "No Google success or native UAT claimed."
+    ],
+    "diagnosticCommit": "3c7251b",
+    "cloudRestrictionObservation": {
+      "keyName": "YMo-Web-Dev",
+      "apiAllowlist": [
+        "Maps JavaScript API",
+        "Places API (New)"
+      ],
+      "currentEditFormApplicationRestriction": "Websites selected; no website rows displayed",
+      "settingsSavedByAgent": false,
+      "note": "Owner is editing key settings; displayed form is not proof of saved effective restrictions. No key value read or revealed."
+    }
+  },
+  "latestOwnerKeyChangeRetry": {
+    "request": "Tôi vừa đổi key xong bạn thử lại xem có kết nối được không",
+    "keySource": "Current EXPO_PUBLIC_GOOGLE_MAPS_WEB_API_KEY from FE .env.local; read directly in memory",
+    "probe": {
+      "mode": "isolated-key-probe",
+      "origin": "http://localhost:8086",
+      "sdkRequests": 1,
+      "errors": [
+        "Permission Denied."
+      ],
+      "keyValuesRecorded": false,
+      "sdkState": "auth-failure",
+      "result": "BLOCKED"
+    },
+    "result": "BLOCKED",
+    "cloudSettingsChanged": false,
+    "keyValueRecorded": false,
+    "applicationRetrySkipped": "Independent SDK auth-failure already proves current Web key/project is rejected; avoid redundant SDK loads."
+  },
+  "hydrationDiagnostic": {
+    "source": "Owner log stack + fresh current localhost8081 browser checks",
+    "ownerStack": "React emitPendingHydrationWarnings via Expo setupHMR; separate from Google authorization",
+    "headlessCheck": {
+      "origin": "http://localhost:8081",
+      "diagnostic": "development-hydration",
+      "console": [],
+      "pageErrors": [],
+      "responses": [],
+      "http": 200,
+      "heading": [
+        "Đặt xe nhanh chóng\nDi chuyển an toàn\nMọi lúc, mọi nơi"
+      ]
+    },
+    "existingUserTabConsole": "No current warning/error messages returned",
+    "result": "NOT_REPRODUCED_CURRENTLY",
+    "fixClaimed": false,
+    "sourceChanged": false
+  },
+  "observedCloudAccountNotAttributedToCurrentKey": {
+    "source": "Read-only Google Cloud Billing linked-account and Account management pages",
+    "project": "ymo-development",
+    "linkedBillingAccountName": "YMo-Demo-Map",
+    "linked": true,
+    "billingAccountStatus": "CLOSED",
+    "consoleMessage": "This billing account is closed. Reopen it to continue using the associated projects.",
+    "reopenButtonEnabled": false,
+    "reopenDisabledReason": "Account is not in good standing, according to the Console tooltip.",
+    "accountNumberRecorded": false,
+    "paymentDetailsAccessed": false,
+    "settingsChanged": false,
+    "causalAttribution": "RETRACTED: current key belongs to another person/project per owner; no verified relationship to this observed account."
+  },
+  "currentKeyContext": {
+    "source": "Direct owner clarification",
+    "thirdPartyKey": true,
+    "driverMapsWorkingAccordingToOwner": true,
+    "setupApprovedByResponsiblePersonAccordingToOwner": true,
+    "doNotInvestigateOwnerBillingOrPermissionFurther": true,
+    "currentKeyProject": "NOT_VERIFIED_AND_NOT_TO_BE_AUDITED",
+    "rootCauseForCurrentKey": "NOT_ESTABLISHED",
+    "correction": "Closed YMo-Demo-Map billing observation must not be used as the cause for the replacement key.",
+    "sourceOrKeyChanged": false
+  },
+  "currentVisibleWebMap": {
+    "renderer": "GOOGLE_OFFICIAL_SHARE_EMBED",
+    "defaultMode": "embed",
+    "implementationCommit": "01ea0a2d2a2e0486393fbbd38392c454cbc9493c",
+    "branch": "dev",
+    "pushed": true,
+    "source": "Official Google Maps Share or embed map > Embed a map, public city viewport",
+    "localRealCheck": {
+      "mode": "real-google-share-embed",
+      "origin": "http://localhost:8081",
+      "appSdkKeyRequests": 0,
+      "checks": [
+        "actual-google-map-frame-rendered",
+        "no-unavailable-api-location-control",
+        "responsive-1440",
+        "responsive-1024",
+        "responsive-768",
+        "responsive-390",
+        "responsive-320",
+        "manual-address-still-works"
+      ],
+      "errors": [],
+      "googleManagedFrameSdkRequests": 1,
+      "googleAttribution": {
+        "hasGoogle": true,
+        "hasTerms": true
+      },
+      "status": "PASS"
+    },
+    "capabilities": {
+      "viewPanZoom": true,
+      "manualAddressEntry": true,
+      "appPointSelection": false,
+      "appGpsRecenter": false,
+      "routePolyline": false
+    },
+    "privacy": {
+      "usesProvidedKey": false,
+      "providedKeyChanged": false,
+      "sendsDraftAddressesToFrame": false
+    },
+    "native": "Existing Google SDK retained; device UAT not claimed",
+    "deployment": {
+      "state": "SUCCESS",
+      "commit": "01ea0a2d2a2e0486393fbbd38392c454cbc9493c",
+      "statusContext": "GitHub combined status / Vercel success",
+      "vercelUrl": "https://vercel.com/tdrake11s-projects/ymo-fe-user/3xpxoFoi1EmeR6UtLfQNeqrbKCVm",
+      "alias": "https://ymo-fe-user.vercel.app/booking",
+      "publicBrowserCheck": "PASS"
+    },
+    "notes": [
+      "This is a legitimate public Google sharing/embed feature, not SDK authorization success.",
+      "The Google-owned iframe loads its own managed scripts; appSdkKeyRequests is zero, not all Google script requests.",
+      "API-only location control hidden on Web Embed; no fake pickup or point event reported."
+    ],
+    "publicRealCheck": {
+      "mode": "real-google-share-embed",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "appSdkKeyRequests": 0,
+      "checks": [
+        "actual-google-map-frame-rendered",
+        "no-unavailable-api-location-control",
+        "responsive-1440",
+        "responsive-1024",
+        "responsive-768",
+        "responsive-390",
+        "responsive-320",
+        "manual-address-still-works"
+      ],
+      "errors": [],
+      "googleManagedFrameSdkRequests": 1,
+      "googleAttribution": {
+        "hasGoogle": true,
+        "hasTerms": true
+      },
+      "status": "PASS"
+    }
+  }
+}

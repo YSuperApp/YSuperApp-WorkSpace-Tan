@@ -1,0 +1,74 @@
+{
+  "commit": "0e6e1e60918d07a37404681e323853b5ef890e7d",
+  "origin": "https://ymo-fe-user.vercel.app",
+  "checkedAt": "2026-12-23T07:43:32.752Z",
+  "apiMocked": false,
+  "googleMapMocked": false,
+  "gps": "synthetic browser coordinates",
+  "results": [
+    {
+      "width": 320,
+      "homeHttpStatus": 200,
+      "overflow": false,
+      "assetsPassed": true,
+      "placeFieldsPresent": true,
+      "runtimeErrors": [],
+      "apiCalls": []
+    },
+    {
+      "width": 390,
+      "homeHttpStatus": 200,
+      "overflow": false,
+      "assetsPassed": true,
+      "placeFieldsPresent": true,
+      "autocompleteStatus": 503,
+      "suggestionCount": 0,
+      "lookupErrorVisible": true,
+      "reverseStatus": 503,
+      "coordinateFallbackConfirmed": true,
+      "bookingNavigationPassed": true,
+      "googleEmbedPresent": true,
+      "runtimeErrors": [],
+      "apiCalls": [
+        {
+          "operation": "autocomplete",
+          "status": 503,
+          "cors": "https://ymo-fe-user.vercel.app"
+        },
+        {
+          "operation": "reverse",
+          "status": 503,
+          "cors": "https://ymo-fe-user.vercel.app"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "homeHttpStatus": 200,
+      "overflow": false,
+      "assetsPassed": true,
+      "placeFieldsPresent": true,
+      "runtimeErrors": [],
+      "apiCalls": []
+    },
+    {
+      "width": 1024,
+      "homeHttpStatus": 200,
+      "overflow": false,
+      "assetsPassed": true,
+      "placeFieldsPresent": true,
+      "runtimeErrors": [],
+      "apiCalls": []
+    },
+    {
+      "width": 1440,
+      "homeHttpStatus": 200,
+      "overflow": false,
+      "assetsPassed": true,
+      "placeFieldsPresent": true,
+      "runtimeErrors": [],
+      "apiCalls": []
+    }
+  ],
+  "passed": true
+}

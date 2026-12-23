@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-23T06:48:10.287Z",
+  "environment": "Render runtime via deployed CustomerPlaces endpoints",
+  "deployment": "dep-dclms8flot8c73fr7rq0",
+  "maximumProviderRequests": 3,
+  "automaticRetries": false,
+  "keyReadOrLogged": false,
+  "checks": [
+    {
+      "operation": "reverse",
+      "httpStatus": 503,
+      "code": "PLACES_UNAVAILABLE",
+      "elapsedMs": 1303,
+      "noStore": true,
+      "hasAddress": false,
+      "validCoordinates": false
+    },
+    {
+      "operation": "autocomplete",
+      "httpStatus": 503,
+      "code": "PLACES_UNAVAILABLE",
+      "elapsedMs": 255,
+      "noStore": true,
+      "suggestionCount": 0
+    }
+  ],
+  "passed": false
+}

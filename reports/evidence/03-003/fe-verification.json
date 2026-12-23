@@ -1,0 +1,48 @@
+{
+  "commit": "5c15fb7a977dfec24e204051ae33d404ca06a961",
+  "branch": "dev",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "targetedChecks": {
+    "places": 8,
+    "booking": 4,
+    "maps": 6,
+    "ssr": 9,
+    "total": 27
+  },
+  "cleanCheckoutAllPlatformExport": {
+    "web": "PASS",
+    "ios": "PASS",
+    "android": "PASS",
+    "deviceUat": false
+  },
+  "browserFixtures": {
+    "placesWidths": [
+      320,
+      768,
+      1440
+    ],
+    "modes": [
+      "embed",
+      "sdk"
+    ],
+    "sdkScenarios": [
+      "two stop bounds",
+      "map click selection"
+    ],
+    "gpsRegressionScenarios": 5,
+    "responsiveBookingModes": 6,
+    "liveProvider": false
+  },
+  "ownerHomeRefactorIncludedInCommit": false,
+  "audit": {
+    "baselineHigh": 14,
+    "baselineModerate": 2,
+    "newDependencyAdvisory": false,
+    "fixApplied": false
+  },
+  "deploymentId": "5jBQMihWKKAjV6qwEQYxwz9Xapiv",
+  "vercelDashboardStatus": "Ready/Current",
+  "liveAppEvidence": "fe-live-deployment.json",
+  "fullTaskDone": false
+}

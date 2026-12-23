@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-22T09:08:50.208Z",
+  "feCommit": "e5567c7193b8e4774a3e49d16c07efe3d19fcb82",
+  "beCommit": "3d6252ac12d83fa1e538f4e0aaecd79717bbfbe9",
+  "beDeployment": "dep-dcl3qqvlk1mc73f415pg",
+  "scope": "Actual FE store/transport to Render; not browser/native UI UAT",
+  "checks": [
+    {
+      "name": "FE starts Guest",
+      "passed": true
+    },
+    {
+      "name": "real BE grant activates FE",
+      "passed": true
+    },
+    {
+      "name": "FE mapped identity",
+      "passed": true
+    },
+    {
+      "name": "FE authenticated REST request",
+      "passed": true
+    },
+    {
+      "name": "FE resume REST revalidation",
+      "passed": true
+    },
+    {
+      "name": "FE logout returns Guest",
+      "passed": true
+    },
+    {
+      "name": "FE Guest blocks private request after logout",
+      "passed": true
+    }
+  ]
+}

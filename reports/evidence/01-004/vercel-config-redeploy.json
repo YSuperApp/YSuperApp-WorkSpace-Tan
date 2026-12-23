@@ -1,0 +1,48 @@
+{
+  "deployment": "HLh3fd8w2YwuJ4YDkpdc38uCx8pA",
+  "source": "da49b7c7a62f45059d3a09f921361bd0971eaa51",
+  "status": "Ready",
+  "duration": "2m6s",
+  "branch": "dev",
+  "environmentLabel": "Production",
+  "publicConfigKey": "EXPO_PUBLIC_API_BASE_URL",
+  "publicConfigValue": "https://ymo-be-devt.onrender.com",
+  "checks": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/__common-698785d1f6964907fdc2c1d5654f978c.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/entry-4e013b6ebddcf44b03871da6961c97ba.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/_layout-1a5c0b96221739eb2c954ec94a7e6e22.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/index-65ceaf3d3920a88b9cc512e31f6d2be2.js",
+      "status": 200
+    },
+    {
+      "route": "/explore?source=config-smoke",
+      "status": 200
+    },
+    {
+      "route": "/missing/config-smoke",
+      "status": 404
+    },
+    {
+      "method": "HEAD",
+      "status": 200
+    }
+  ]
+}

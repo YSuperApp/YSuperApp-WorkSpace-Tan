@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-22T08:39:37.562Z",
+  "commit": "3d6252ac12d83fa1e538f4e0aaecd79717bbfbe9",
+  "deployment": "dep-dcl3ce49v7es739tqqv0",
+  "mode": "default-off; Customer configuration not saved",
+  "checks": [
+    {
+      "name": "health",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "DEV issuance default-off",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "Customer anonymous denied",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "Driver anonymous denied",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "Trusted FE preflight",
+      "status": 204,
+      "expected": 204,
+      "passed": true,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "name": "Untrusted origin denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    }
+  ]
+}

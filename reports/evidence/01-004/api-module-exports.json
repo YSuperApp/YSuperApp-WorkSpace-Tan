@@ -1,0 +1,27 @@
+{
+  "note": "Dedicated API module compile, no native device/networking claim",
+  "modules": {
+    "android": {
+      "bytes": 111184,
+      "sources": [
+        "/src/services/api/index.ts",
+        "/src/services/api/client.ts",
+        "/src/services/api/cache.ts",
+        "/src/services/api/config.ts",
+        "/src/services/api/errors.ts",
+        "/src/services/api/deadline.ts"
+      ]
+    },
+    "ios": {
+      "bytes": 111184,
+      "sources": [
+        "/src/services/api/index.ts",
+        "/src/services/api/client.ts",
+        "/src/services/api/cache.ts",
+        "/src/services/api/config.ts",
+        "/src/services/api/errors.ts",
+        "/src/services/api/deadline.ts"
+      ]
+    }
+  }
+}

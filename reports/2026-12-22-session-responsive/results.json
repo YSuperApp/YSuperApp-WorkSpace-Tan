@@ -1,0 +1,115 @@
+{
+  "time": "2026-12-22T09:18:28.114Z",
+  "feCommit": "e5567c7193b8e4774a3e49d16c07efe3d19fcb82",
+  "scope": "Local built UI; DEV flag on; no credentials or API mutations",
+  "checks": [
+    {
+      "name": "form-light-320",
+      "passed": true,
+      "measurements": {
+        "width": 320,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 41,
+            "right": 279,
+            "height": 48
+          },
+          {
+            "left": 41,
+            "right": 279,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-light-390",
+      "passed": true,
+      "measurements": {
+        "width": 390,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 41,
+            "right": 349,
+            "height": 48
+          },
+          {
+            "left": 41,
+            "right": 349,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-light-768",
+      "passed": true,
+      "measurements": {
+        "width": 768,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 57,
+            "right": 711,
+            "height": 48
+          },
+          {
+            "left": 57,
+            "right": 711,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-light-1024",
+      "passed": true,
+      "measurements": {
+        "width": 1024,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 57,
+            "right": 375,
+            "height": 48
+          },
+          {
+            "left": 57,
+            "right": 375,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-light-1440",
+      "passed": true,
+      "measurements": {
+        "width": 1440,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 157,
+            "right": 475,
+            "height": 48
+          },
+          {
+            "left": 157,
+            "right": 475,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark screenshot",
+      "passed": true
+    },
+    {
+      "name": "no page errors",
+      "passed": true
+    }
+  ]
+}

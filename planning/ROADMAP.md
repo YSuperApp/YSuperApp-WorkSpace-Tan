@@ -8,36 +8,36 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 00-001 | Rà soát source và nhánh | Workspace | — | DONE | Snapshot repo/HEAD, convention BE, boundaries FE/Driver; docs/01-PROJECT-SCOPE.md |
+| 00-001 | Rà soát source và nhánh | Workspace | - | DONE | Snapshot repo/HEAD, convention BE, boundaries FE/Driver; docs/01-PROJECT-SCOPE.md |
 | 00-002 | Tạo bộ tài liệu, roadmap, thương hiệu | Workspace | 00-001 | DONE | Workspace chứa AGENTS, architecture, contracts DRAFT, roadmap, log/report, logo đúng YMo |
-| 00-003 | Xác minh môi trường triển khai DEV | FE+BE | 00-001 | TODO | Xác minh branch mapping, local build baseline, Render /health và Vercel smoke, ghi SHA/kết quả |
-| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | IN_PROGRESS | Tân chốt Car4=4/Car7=7 và Trip không có DriverSessionId; phiên chỉ tổng số chuyến/tổng thời gian, không bảng nối Trip–Session (D-020); chờ hai bên thống nhất owner Trip/dispatch + gateway aggregate (D-021); ranking auto-accept D-019/offer/location/realtime ở Phase 07–08; [contract](../docs/06-USER-DRIVER-ALIGNMENT.md) |
+| 00-003 | Xác minh môi trường triển khai DEV | FE+BE | 00-001 | DONE | Branch/deployed SHA verified; FE clean install/lint/typecheck/web export + 4 HTTP tests PASS; BE build PASS; Render health 200; Vercel root/deep link/assets 200, unknown route 404, browser smoke PASS. FE fce68b7; [evidence](../reports/2026-12-22-DEV-BASELINE.md). CORS issue tracked for 01-004. |
+| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | DONE | Tân xác nhận trực tiếp mapping/eligibility/ranking/ownership/data boundaries; không liên kết Trip–Session, thống kê Driver do Quyền, Dispatch daily count riêng (D-022). Source review + decision/link checks PASS; exact API/event theo Phase 07/08. [alignment](../docs/06-USER-DRIVER-ALIGNMENT.md) |
 
 ## Phase 01 — Nền tảng FE universal
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 01-001 | Baseline Expo/Router, toolchain và test | FE | 00-003 | TODO | Giữ SDK tương thích, lint/typecheck/build web baseline; kế hoạch native, test runner |
-| 01-002 | Brand, design system và layout responsive | FE | 00-002;01-001 | TODO | Logo đúng, UI tokens, safe area/desktop navigation, loading/error; test 3 kích thước |
-| 01-003 | Platform adapters và navigation shell | FE | 01-001 | TODO | Route screen tách UI/logic hợp lý, Web/iOS/Android skeleton, deep links; không file monolith |
-| 01-004 | API layer, cache và lỗi kết nối | FE | 01-001;00-003 | TODO | Base URL theo env; typed client, timeouts, lỗi, retry hợp lý; không hardcode token; tests |
+| 01-001 | Baseline Expo/Router, toolchain và test | FE | 00-003 | DONE | SDK/Router giữ nguyên; lint/typecheck + 4 HTTP tests + dependency check PASS; web build/DEV same-SHA evidence; Android/iOS bundle export PASS; native/test-runner plan trong FE docs/FOUNDATION.md. Không claim native install/device UAT. [evidence](../reports/2026-12-22-FE-FOUNDATION.md) |
+| 01-002 | Brand, design system và layout responsive | FE | 00-002;01-001 | DONE | Logo gốc + tokens light/dark + safe area/navigation + loading/empty/error/disabled; lint/typecheck, 7 tests, 3 platform exports PASS; browser 5 widths + keyboard, audit 100; Vercel Ready dev/d11e3f1 đúng SHA, HTTP/browser smoke PASS. [evidence](../reports/2026-12-22-BRAND-FOUNDATION.md) |
+| 01-003 | Platform adapters và navigation shell | FE | 01-001 | DONE | Shared routes + thin feature screens; web/native tab & splash adapters; deep URL/current-tab/404 tests, Back/Forward + mobile keyboard PASS; lint/typecheck, 10 tests, Web/Android/iOS exports PASS; Vercel Ready dev/fd2ef7a, HTTP/browser PASS. Native OS linking/device UAT Phase 11. [evidence](../reports/2026-12-22-NAVIGATION-FOUNDATION.md) |
+| 01-004 | API layer, cache và lỗi kết nối | FE | 01-001;00-003 | DONE | Env/typed decoder/error/deadline/cancel/GET retry/public cache;36 tests/lint/typecheck/build PASS. Render exact FE origin Live, CORS/preflight/JWT/negative-origin PASS. Vercel public base URL saved, MFA completed by owner, redeploy HLh3fd8w2YwuJ4YDkpdc38uCx8pA Ready dev/da49b7c;9 HTTP smoke checks + browser PASS. No BE/Driver source edits. [evidence](../reports/2026-12-22-API-FOUNDATION.md) |
 
 ## Phase 02 — Customer session & SuperApp adapter
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 02-001 | Customer identity/policy và data mapping | BE | 00-004 | TODO | Customer scheme/policy tách Driver/Admin, ownership, mapping stable subject; missing/wrong-role tests |
-| 02-002 | DEV session server-gated | BE | 02-001 | TODO | Dev-only accounts, fail closed production, no arbitrary identity, expiry/rate limits; negative tests |
-| 02-003 | Auth/session provider và Guest/DEV UX | FE | 01-004;02-002 | TODO | Guest chỉ chức năng public, DEV test có session thật, expiry/logout/restore, clear cache |
-| 02-004 | SuperApp contract stub & integration test doubles | FE+BE | 02-001;02-003 | TODO | Adapter có grant/revoke boundary, không yêu cầu host thực trước khi có; prod readiness ghi blocker riêng |
+| 02-001 | Customer identity/policy và data mapping | BE | 00-004 | DONE | CustomerBearer/Customer policy + case-sensitive issuer/subject ownership, DTO riêng; build0 warnings/errors +34 checks PASS. Owner-approved one-line Program registration; [PR#1](https://github.com/YSuperApp/YMo-BE/pull/1) merged dev42b7042, Tan synchronized. Render dep-dcl2ldgn74is73cm2aeg Live exact SHA;7 health/Customer fail-closed/Driver/CORS checks PASS. No DB/Driver changes; DEV issuance02-002. [evidence](../reports/2026-12-22-CUSTOMER-IDENTITY.md) |
+| 02-002 | DEV session server-gated | BE | 02-001 | DONE | PR#4/dev3d6252a; owner configuration deployed Live dep-dcl3qqvlk1mc73f415pg.71 local +16 enabled runtime checks PASS: issuance/identity, expiry, re-login/logout/revocation, Driver denial and spoof rejection; all verification tokens revoked. [evidence](../reports/2026-12-22-DEV-CUSTOMER-SESSION.md) |
+| 02-003 | Auth/session provider và Guest/DEV UX | FE | 01-004;02-002 | DONE | FE dev b38d474, Vercel A9gHZeJ573FBAEtVxoykL9WKFChp Ready exact SHA.51 local tests/builds,7 real FE-store→Render checks,25 real browser checks (300s expiry/offline/logout/reload),5 widths/light-dark and10 final public HTTP checks PASS. Memory-only sessions; no extra route. Native device UAT Phase11. [evidence](../reports/2026-12-22-FE-CUSTOMER-SESSION.md) |
+| 02-004 | SuperApp contract stub & integration test doubles | FE+BE | 02-001;02-003 | DONE | Default-unavailable port + REST-validated lease/revoke boundary;15 host doubles tests.68 targeted FE checks/typecheck/lint/Web+native exports PASS; BE4a06966 build +71 auth checks and7 live boundary checks PASS. FE dev cc2f09b, Vercel Ready exact SHA +8 browser smoke checks. No UI edits; D-012/11-004 production host remains open. [evidence](../reports/2026-12-22-SUPERAPP-ADAPTER.md) |
 
 ## Phase 03 — Trang chủ, bản đồ, vị trí
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 03-001 | Spike và chốt map/search/routing provider | FE+BE | 00-003 | TODO | So sánh độ phủ VN, giá/quota, platform support, key restriction; decision record |
-| 03-002 | Bản đồ Web/Native + GPS permission/fallback | FE | 03-001;01-003 | TODO | Map thật, marker, current position khi được cấp, denied/manual fallback; web/mobile smoke |
-| 03-003 | Địa điểm, geocoding và tìm kiếm | FE+BE | 03-001;01-004 | TODO | Autocomplete debounce, reverse geocode, invalid/empty/error/timeout, key bảo mật; tests |
+| 03-001 | Spike và chốt map/search/routing provider | FE+BE | 00-003 | DONE | Owner selected Google (D-032/D-033); VN/pricing/quota/terms/platform-key/SDK58 review complete, config and all-platform bundle checks PASS. Evidence reports/2026-12-23-GOOGLE-MAPS.md. Real render/Billing/native UAT tracked03-002/11, not claimed passed. |
+| 03-002 | Bản đồ Web/Native + GPS permission/fallback | FE | 03-001;01-003 | BLOCKED | Google Share/Embed map visibly LIVE: dev01ea0a2/Vercel success3xpxoFoi1EmeR6UtLfQNeqrbKCVm. Local+public real map/Google attribution/5 widths/manual edit PASS. Full Task not DONE: programmatic Web marker/GPS/route and native device acceptance incomplete; keys/Driver unchanged, account audits stopped. |
+| 03-003 | Địa điểm, geocoding và tìm kiếm | FE+BE | 03-001;01-004 | IN_PROGRESS | Places ON on Render per owner; owner Dispatch key fallback verified after removing agent Customer override (dep-dclms8flot8c73fr7rq0 Live). PR9/dev85bd98f Live dep-dclm72dbedkc73a9skvg,102 Places/privacy+71 auth checks PASS. Render logs confirm Geocoding BILLING_REQUIRED, autocomplete upstream403 unclassified; client503 sanitized. FE0e6e1e6 Home+Places published Vercel Ready/30 checks/public5-width UI and actual503 fallback PASS (no API mock); prior5c15fb7 clean all-platform export PASS. Live provider acceptance blocked; no billing/account/restriction changes. Evidence reports/2026-12-23-PLACES-SEARCH.md. |
 | 03-004 | Trang chủ map-first và chọn điểm đến | FE | 03-002;03-003 | TODO | Responsive UI, search và map liên kết, accessibility; web/mobile happy path |
 
 ## Phase 04 — Điểm đón và tuyến đường
@@ -61,7 +61,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | TODO | Migration safe, ownership, state + version; Trip schema/DTO không có DriverSessionId; không thêm bảng nối Trip–Session (D-020) |
+| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | TODO | Migration safe, ownership, state + version; Trip schema/DTO không có DriverSessionId; không thêm bảng nối Trip–Session (D-017/D-022) |
 | 06-002 | Create/active/detail/cancel API | BE | 06-001 | TODO | Idempotent create; quote expiry; concurrency/authorization; restore active booking |
 | 06-003 | Xác nhận booking, phương thức thanh toán/ưu đãi | FE+BE | 05-004;06-001 | TODO | Chốt payment/promo scope; UI không công bố tính năng chưa có; server validation |
 | 06-004 | Đặt xe FE và API E2E | FE+BE | 06-002;06-003;02-003 | TODO | Double-click/mất mạng/app resume; pending status; DEV evidence |
@@ -70,7 +70,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | TODO | Eligibility, location, same DriverProfiles lock, không bảng nối phiên, gateway active trip theo DriverId và aggregate theo thời gian (D-021), shared responsibilities thống nhất; auto-accept ranking D-019 chốt với Driver |
+| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | TODO | Eligibility, location, same DriverProfiles lock, không bảng nối phiên, common interface với Driver cần phối hợp, không triển khai thống kê phiên thay Quyền (D-022); Dispatch daily count phục vụ ranking, preference/TTL/lock/ETA tolerance chốt với Driver |
 | 07-002 | Dispatch orchestration/idempotent assignment | BE + phối hợp | 07-001;06-002 | TODO | Lock race, accept/reject/timeout, no double assignment; auto-accept: near-tier → completed today ASC → rating DESC → random tie; test và tích hợp Driver |
 | 07-003 | Tìm kiếm, không có tài xế, retry/đổi xe/hủy | FE | 07-002;06-004 | TODO | Searching UI, no driver timeout, retry/quote refresh, cancel; không giả thành công |
 | 07-004 | Customer ↔ Driver dispatch DEV UAT | FE+BE + phối hợp | 07-003 | TODO | Tài xế test hợp lệ, assign/timeout/cancel, hai phía thống nhất dữ liệu; bằng chứng thực |
@@ -105,7 +105,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | TODO | Happy/negative flows, ownership/authorization, duplicate/concurrency, Vercel/Render SHA |
+| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | TODO | Happy/negative flows, ownership/authorization, duplicate/concurrency, Vercel/Render SHA; inherited Expo plist/minimatch audit remediation before production/native release, review29/12/2026 (report02-003) |
 | 11-002 | Android EAS development/preview build & real device | FE | 11-001;01-003 | TODO | Build ID, Android permission/map/notification nếu scope, app resume, smoke & issues |
 | 11-003 | iOS EAS development/TestFlight & real device | FE | 11-001;01-003 | TODO | Build ID, iOS permissions, tracking, release checks, smoke & issues |
 | 11-004 | Kiểm chứng integration SuperApp + auth production | FE+BE + phối hợp | 02-004;11-001 | TODO | Host contract thật, session exchange, revoke; standalone auth nếu phát hành riêng; BLOCKED khi host/account thiếu |

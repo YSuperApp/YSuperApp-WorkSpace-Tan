@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-23",
+  "baseBefore": "2032301c78489cbac0d64135a0ece1f47c0f5cff",
+  "commit": "c405797959e1b45cbfa46e2b6625cfb8e11538e3",
+  "mergedDev": "dcbecb70aaeb5e9a7dc1c470bda47ff724fc4781",
+  "pr": "https://github.com/YSuperApp/YMo-BE/pull/8",
+  "releaseBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "placesChecks": 85,
+  "identityRegressionChecks": 71,
+  "renderSmoke": [
+    {
+      "path": "/api/customer/places/autocomplete",
+      "status": 503,
+      "code": "PLACES_UNAVAILABLE",
+      "cacheControl": "no-store,no-cache"
+    },
+    {
+      "path": "/api/customer/places/reverse",
+      "input": "missing coordinates",
+      "status": 400,
+      "cacheControl": "no-store"
+    }
+  ],
+  "liveGoogleSuccess": false,
+  "enabledOnRender": false,
+  "actionsAgainstDriverSource": 0,
+  "persistentBranch": "Tan retained per project rules",
+  "ci": "No GitHub workflow runs or commit statuses reported for this revision"
+}

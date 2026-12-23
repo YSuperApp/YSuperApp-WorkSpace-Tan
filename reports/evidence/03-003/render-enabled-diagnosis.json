@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-23",
+  "service": "YMo-BE-DevT",
+  "sourceEnvironment": "Render runtime",
+  "enabled": true,
+  "enabledSetting": "CustomerPlaces__Enabled=true",
+  "dedicatedServerKeySetting": "CustomerPlaces__ApiKey (value not recorded)",
+  "keyChangedInGoogleCloud": false,
+  "driverKeySettingChanged": false,
+  "rateLimitsUnchanged": {
+    "requestsPerMinute": 60,
+    "requestsPerDay": 200,
+    "scope": "per-process, resets on restart"
+  },
+  "configurationDeploy": "dep-dclm4luc6qcc73dpuieg",
+  "diagnosticsCommit": "7d09a1bcd164fe67dcf3efcaaf329e5e07b433d6",
+  "mergedDev": "85bd98f2ec087c9efc1edce5816f211ec392301e",
+  "pr": "https://github.com/YSuperApp/YMo-BE/pull/9",
+  "liveDeployment": "dep-dclm72dbedkc73a9skvg",
+  "runtimeLogEvidence": [
+    "CustomerPlaces provider failure Operation=reverse Category=BILLING_REQUIRED HttpStatus=200",
+    "CustomerPlaces provider failure Operation=autocomplete Category=UPSTREAM_REJECTED HttpStatus=403"
+  ],
+  "clientResponse": {
+    "reverse": 503,
+    "autocomplete": 503,
+    "code": "PLACES_UNAVAILABLE"
+  },
+  "classificationMeaning": {
+    "BILLING_REQUIRED": "Geocoding provider error explicitly requires enabling Billing; no Google account inspection performed",
+    "UPSTREAM_REJECTED": "Unclassified Google403; do not infer billing or API restriction solely from this code"
+  },
+  "publicErrorContractUnchanged": true,
+  "checks": {
+    "placesAndLogPrivacy": 102,
+    "customerIdentityRegression": 71,
+    "releaseBuild": "PASS:0 warnings/0 errors"
+  },
+  "providerRequestsThisActivationSession": 4,
+  "automaticRetries": false,
+  "privateDataRecorded": false,
+  "remainingBlocker": "Owner of BE key project must resolve provider billing requirement; no payment or billing changes authorized/performed",
+  "taskDone": false
+}

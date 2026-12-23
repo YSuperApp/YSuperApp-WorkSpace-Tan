@@ -1,0 +1,10 @@
+{
+  "origin": "https://ymo-fe-user.vercel.app",
+  "commit": "0e6e1e60918d07a37404681e323853b5ef890e7d",
+  "apiMocked": false,
+  "mapMocked": false,
+  "googleMapRendered": true,
+  "googleAttribution": true,
+  "termsVisible": true,
+  "passed": true
+}

@@ -1,0 +1,64 @@
+{
+  "mergeCommit": "42b7042ca404077b9833af7c953af28d632deca7",
+  "deployment": "dep-dcl2ldgn74is73cm2aeg",
+  "dashboardState": "Live",
+  "pr": 1,
+  "checks": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "origin": null,
+      "credential": "none",
+      "status": 200,
+      "allowOrigin": null
+    },
+    {
+      "path": "/api/customer/identity",
+      "method": "GET",
+      "origin": null,
+      "credential": "none",
+      "status": 401,
+      "allowOrigin": null
+    },
+    {
+      "path": "/api/customer/identity?customerId=untrusted",
+      "method": "GET",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "credential": "none",
+      "status": 401,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/customer/identity",
+      "method": "GET",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "credential": "synthetic invalid token",
+      "status": 401,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/customer/identity",
+      "method": "OPTIONS",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "credential": "none",
+      "status": 204,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    },
+    {
+      "path": "/api/customer/identity",
+      "method": "GET",
+      "origin": "https://untrusted.invalid",
+      "credential": "none",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "path": "/api/driver/profile",
+      "method": "GET",
+      "origin": "https://ymo-fe-user.vercel.app",
+      "credential": "none",
+      "status": 401,
+      "allowOrigin": "https://ymo-fe-user.vercel.app"
+    }
+  ]
+}

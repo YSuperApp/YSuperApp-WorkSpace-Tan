@@ -44,8 +44,20 @@
 
 ## Backend
 - Đặt customer domain theo cấu trúc hiện hành YMo_BE. Controller nhận DTO, Service nghiệp vụ, Repository truy cập dữ liệu, AppDbContext EF.
-- Customer/trip/quote/payment/rating là model đề xuất, dùng migration khi cần và được phối hợp; không tái tạo DriverAccount hay DriverSession. Ràng buộc: không đặt DriverSessionId trong Trip. Không tạo bảng nối Trip–Session; phiên chỉ tổng số chuyến và thời gian. Tận dụng DriverSession và đề xuất gateway lấy active trips theo DriverId, tổng completed theo cửa sổ thời gian, phối hợp Quyen (D-017/D-020/D-021; D-018 superseded). Không thiết kế lại Driver. Auto-accept ranking D-019 và nhóm xe 4/7 theo docs/06-USER-DRIVER-ALIGNMENT.md.
+- Customer/trip/quote/payment/rating theo cấu trúc YMo_BE và phạm vi Tân. Trip không có DriverSessionId hoặc bảng/trường nối Trip–Session. Driver/Vehicle/session/online/statistics/income do Quyền sở hữu; Dispatch chỉ dùng trạng thái Driver/phiên và đếm Completed trong ngày cho xếp hạng. Không triển khai aggregate phiên/Closing/finalize thay Quyền. Common interface cần phối hợp đúng Phase; xem D-022 và docs/06-USER-DRIVER-ALIGNMENT.md.
 - Cấu hình CORS: BE đã có AllowedClientOrigins và ClientOriginMiddleware, URL allowlist chính xác. Bảo đảm Vercel DEV đúng origin và local dev được cấp phép theo môi trường. Không mở * hoặc bỏ auth.
 - Realtime: hub/group authorize customer/trip ownership, SignalR reconnect + snapshot API; event version/id để xử lý trùng/thứ tự, không phát thông tin khách hàng cho mọi client.
 - REST là nguồn trạng thái authoritative, server validate quote expiration, driver status, state transition, idempotency booking/payment; transaction + unique constraint/locking tránh double assignment. Tránh chia sẻ dữ liệu riêng tư ngoài chuyến đang được phép.
 - Error schema theo middleware hiện hữu; correlation ID, structured logging không có token/địa chỉ nhạy cảm, giới hạn tần suất API. Phân biệt code/test/dev demo/prod; không dùng mock trong quy trình thật.
+
+## Nền tảng navigation/platform 01-003
+
+FE giữ route entry mỏng trong src/app, screen composition tại src/features, UI dùng chung tại src/components/brand và metadata route tại src/navigation/routes.ts. Navigation adapter app-tabs.web.tsx dùng headless tabs/anchor/history của web; app-tabs.tsx dùng NativeTabs. Startup splash được Metro chọn qua src/platform/splash.ts và splash.web.ts, tránh gọi native API từ SSR. Theme/icon/safe-area dùng adapter hiện có. Expo Router tự quản lý initial/subsequent links với scheme ymouser; chưa thêm custom parser, host bridge hay Universal/App Links. Web fullHistory và aria-current đã kiểm chứng trong browser; kiểm chứng OS deep links trên thiết bị thuộc Phase 11. Chi tiết/handoff ở [FE NAVIGATION](../../YMo-FE-User/docs/NAVIGATION.md) (liên kết workspace cục bộ).
+
+## API foundation 01-004
+
+Transport/cache/error/deadline/config tại FE src/services/api; service cụ thể có decoder biên riêng, hiện chỉ có public health đã đối chiếu BE. Không tạo singleton client/cache dùng chung giữa SSR users. Session Phase02 sở hữu token memory, abort in-flight và xóa cache khi đổi identity; không tự xây auth/refresh trong transport. Cấu hình base origin lấy từ env công khai, không fallback sang URL/token hardcode. Chi tiết: [FE API client](../../YMo-FE-User/docs/API-CLIENT.md) (liên kết local). Client/test đã triển khai ở dev da49b7c; môi trường browser còn phụ thuộc phê duyệt bổ sung exact FE origin vào Render allowlist và public base URL trên Vercel. Không sửa code CORS hoặc Driver.
+
+## Customer identity foundation02-001 (implemented)
+
+CustomerBearer/Customer policy are registered additively, preserving Driver/Admin defaults. Identity is exactly one validated Customer principal mapped to case-sensitive opaque (iss,sub), not a FE-supplied ID/email/phone. Ownership compares both components. GET /api/customer/identity returns only the authenticated owner key through DTOs/Customers. No DB profile/local-ID table or migration added at this boundary. No CustomerJwt config means401 for Customer while Driver remains operational; unsafe partial or shared key/audience config fails closed. Program registration owner-approved, PR#1 merged dev42b7042, Render fail-closed checks verified. DEV issuance02-002 and host grant/mapping persistence integration remain separate planned phases.

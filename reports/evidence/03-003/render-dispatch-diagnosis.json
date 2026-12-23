@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-23T06:48:10.287Z",
+  "environment": "Render runtime",
+  "deployment": "dep-dclms8flot8c73fr7rq0",
+  "commit": "85bd98f2ec087c9efc1edce5816f211ec392301e",
+  "renderStatus": "Live",
+  "configuration": {
+    "dispatchGoogleKeyNamePresent": true,
+    "customerPlacesOverridePresent": false,
+    "placesEnabled": true,
+    "keyValueReadFromRender": false,
+    "driverSettingChangedByAgent": false,
+    "agentChange": "Removed only agent-created CustomerPlaces__ApiKey override; uses existing Dispatch fallback"
+  },
+  "providerRequests": 2,
+  "automaticRetries": false,
+  "results": [
+    {
+      "operation": "reverse",
+      "clientStatus": 503,
+      "clientCode": "PLACES_UNAVAILABLE",
+      "upstreamStatus": 200,
+      "diagnosticCategory": "BILLING_REQUIRED"
+    },
+    {
+      "operation": "autocomplete",
+      "clientStatus": 503,
+      "clientCode": "PLACES_UNAVAILABLE",
+      "upstreamStatus": 403,
+      "diagnosticCategory": "UPSTREAM_REJECTED"
+    }
+  ],
+  "providerSuccess": false,
+  "scopeClarification": "Earlier billing result concerned the dedicated CustomerPlaces key copied from local. This new test confirms failure with the owner-added Dispatch key on Render after removing that override.",
+  "googleAccountInspected": false,
+  "googleRestrictionsChanged": false,
+  "billingChanged": false,
+  "rateLimitsChanged": false
+}

@@ -11,7 +11,7 @@ Workspace quản lý phạm vi công việc của Tân cho YMo – mini app đ�
 1. [AGENTS.md](AGENTS.md) – quy tắc bắt buộc cho Codex.
 2. [Tổng quan và phạm vi](docs/01-PROJECT-SCOPE.md) – yêu cầu, stack, hiện trạng.
 3. [Kiến trúc và tích hợp](docs/02-ARCHITECTURE.md) – standalone/mini app, auth, FE/BE.
-4. [Luồng và hợp đồng nghiệp vụ](docs/03-BOOKING-CONTRACT.md) – đặt xe, trạng thái, giao tiếp Driver; [đề xuất thống nhất 3 điểm User–Driver](docs/06-USER-DRIVER-ALIGNMENT.md).
+4. [Luồng và hợp đồng nghiệp vụ](docs/03-BOOKING-CONTRACT.md) – đặt xe, trạng thái, giao tiếp Driver; [thống nhất phạm vi User–Driver](docs/06-USER-DRIVER-ALIGNMENT.md).
 5. [Git workflow, triển khai và kiểm thử](docs/04-DEVELOPMENT-WORKFLOW.md).
 6. [Thương hiệu YMo](docs/05-BRAND.md).
 7. [Roadmap và danh sách task](planning/ROADMAP.md) – mã Phase/Task, tiêu chí nghiệm thu, trạng thái.

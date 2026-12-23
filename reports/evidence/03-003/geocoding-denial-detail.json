@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-23T05:17:52.344Z",
+  "operation": "reverse-geocode",
+  "httpStatus": 200,
+  "providerStatus": "REQUEST_DENIED",
+  "errorMessage": "This IP, site or mobile application is not authorized to use this API key. Request received from IP address [REDACTED_IP], with empty referer",
+  "resultCount": 0,
+  "environment": "local Windows server-side request",
+  "configurationChanged": false,
+  "keyLogged": false
+}

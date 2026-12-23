@@ -1,0 +1,67 @@
+{
+  "commit": "fd2ef7ab240d0c2586452e638ac46f5f83ef029c",
+  "deployment": "FW17EztaTdH9ipwaDFLgMN9FwVux",
+  "checks": [
+    {
+      "route": "/",
+      "status": 200,
+      "destination": "Đi đâu hôm nay?",
+      "currentTab": "/"
+    },
+    {
+      "asset": "/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/__common-698785d1f6964907fdc2c1d5654f978c.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/entry-4e013b6ebddcf44b03871da6961c97ba.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/_layout-1a5c0b96221739eb2c954ec94a7e6e22.js",
+      "status": 200
+    },
+    {
+      "asset": "/_expo/static/js/web/index-65ceaf3d3920a88b9cc512e31f6d2be2.js",
+      "status": 200
+    },
+    {
+      "route": "/explore",
+      "status": 200,
+      "destination": "Mỗi hành trình, một lựa chọn.",
+      "currentTab": "/explore"
+    },
+    {
+      "route": "/?source=deep-link",
+      "status": 200,
+      "destination": "Đi đâu hôm nay?",
+      "currentTab": "/"
+    },
+    {
+      "route": "/explore?source=deep-link",
+      "status": 200,
+      "destination": "Mỗi hành trình, một lựa chọn.",
+      "currentTab": "/explore"
+    },
+    {
+      "route": "/__baseline_route_does_not_exist__",
+      "status": 404,
+      "destination": "Không tìm thấy trang",
+      "currentTab": null
+    },
+    {
+      "route": "/missing/nested?source=deep-link",
+      "status": 404,
+      "destination": "Không tìm thấy trang",
+      "currentTab": null
+    },
+    {
+      "method": "HEAD",
+      "status": 200,
+      "bodyLength": 0
+    }
+  ]
+}

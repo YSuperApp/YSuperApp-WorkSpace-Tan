@@ -1,0 +1,62 @@
+{
+  "time": "2026-12-22T09:03:47.160Z",
+  "commit": "e5567c7193b8e4774a3e49d16c07efe3d19fcb82",
+  "deployment": "DHehmR7PWJPqJPEny4SUV8WSQTs1",
+  "mode": "Guest-only; DEV visibility default-off",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "bundle asset",
+      "path": "/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "bundle asset",
+      "path": "/_expo/static/js/web/__common-be829310fc2792b20b4d98587187e8c2.js",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "bundle asset",
+      "path": "/_expo/static/js/web/entry-56aadac3abeca49bb2842e2f892d6765.js",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "bundle asset",
+      "path": "/_expo/static/js/web/_layout-3122e54d0486ce1e6a97f4a594fbcdfe.js",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "bundle asset",
+      "path": "/_expo/static/js/web/index-f6bb0df7c31533c65ce4ea4980166a75.js",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/explore",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/?source=session-smoke",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/__session_unknown__",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "name": "Customer session module present",
+      "passed": true
+    }
+  ]
+}

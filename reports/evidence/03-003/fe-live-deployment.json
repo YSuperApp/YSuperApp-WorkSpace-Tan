@@ -1,0 +1,33 @@
+{
+  "deployment": "5jBQMihWKKAjV6qwEQYxwz9Xapiv",
+  "commit": "5c15fb7a977dfec24e204051ae33d404ca06a961",
+  "origin": "https://ymo-fe-user.vercel.app",
+  "mode": "live-app-live-disabled-backend-synthetic-browser-gps",
+  "providerSuccess": false,
+  "results": [
+    {
+      "width": 390,
+      "passed": true,
+      "api": [
+        {
+          "status": 503,
+          "cors": "https://ymo-fe-user.vercel.app"
+        }
+      ],
+      "appRuntimeErrors": 0,
+      "realGoogleEmbedFrame": true
+    },
+    {
+      "width": 1440,
+      "passed": true,
+      "api": [
+        {
+          "status": 503,
+          "cors": "https://ymo-fe-user.vercel.app"
+        }
+      ],
+      "appRuntimeErrors": 0,
+      "realGoogleEmbedFrame": true
+    }
+  ]
+}

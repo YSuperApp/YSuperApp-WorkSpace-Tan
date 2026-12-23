@@ -41,14 +41,17 @@ Payment state **độc lập** với Trip state: Unpaid/Pending/Paid/Failed/Refu
 
 DTOs: dùng format/time/error naming hiện tại của repo; timestamp UTC ISO 8601, amount theo đơn vị rõ ràng (VND nếu local), lat/lng validate range, money BE decimal/integer phù hợp; không đưa field nhạy cảm ra client. Chốt OpenAPI/JSON mẫu và contract tests trước FE integration. Tránh expose user/driver IDs có thể dùng để query dữ liệu người khác.
 
-## Phối hợp BE Driver (không sửa code người khác)
-Xem [đối chiếu code thực tế, quyết định và đề xuất D-015..D-021](06-USER-DRIVER-ALIGNMENT.md). Ưu tiên dùng code phiên/lock/gateway Driver có sẵn. Tân đã chốt Car4 4, Car7 7, không có DriverSessionId trên Trip; không tạo bảng nối phiên; phiên chỉ tổng số chuyến/tổng thời gian; owner Trip/dispatch và gateway aggregate cần hai bên xác nhận; offer/timeout/realtime chi tiết ở Phase 07–08.
-- BE dev có IDriverTripGateway: ReadSessionAsync(driverId, sessionId), CountCompletedInPeriodAsync; comment hiện yêu cầu đọc authoritative Trips theo session và booking assignment lock cùng DriverProfiles row, require Active + IsOnline. Vì Trip không lưu DriverSessionId và không tạo bảng nối phiên, đề xuất adapter xác minh phiên theo driverId/sessionId, đọc chuyến chưa terminal theo DriverId và đếm completed theo cửa sổ tổng hợp phiên (xem quy ước Closing trong docs/06). Phiên đã đóng dùng tổng đã chốt; daily count từ Trips thật theo ngày. Phối hợp Quyen sửa comment/DI và chốt semantics, không tự đổi code. Kiểm tra implementation mới nhất trước thiết kế.
-- Thống nhất điều phối, session eligibility / heartbeat hiện có; quyền accept/reject, online/offline, location update, arrival/start/end/cancel; ai sở hữu endpoint và transaction.
-- Xe máy/ô tô 4 chỗ/7 chỗ: VehicleType hiện Motorcycle, Car. Car4 phải SeatCount=4, Car7 phải SeatCount=7; nhãn giữ 4/7 chỗ; không tự đổi enum/ID đã dùng.
-- Hợp đồng event: type, tripId, version hoặc sequence, time, tối thiểu fields; fan-out scoped; FE không tự set authoritative state.
-- Không lấy counters từ client; tránh đồng thời hai tài xế nhận một chuyến hoặc một tài xế nhận hai chuyến theo eligibility.
-- Đồng bộ state giữa customer/driver; nếu chưa chốt Driver contract, mock/test double có nhãn DEV riêng, không báo UAT end-to-end thật.
+## Phối hợp BE Driver
 
-## Auto-accept ranking (D-019, đề xuất Phase 07)
-Lọc phía server theo auto-accept flag đã bật, eligibility/online/phiên, xe đúng nhóm, GPS mới, chưa có chuyến. Xếp theo nhóm gần pickup nhất (ETA/distance, ngưỡng đề xuất cấu hình), ít chuyến Completed trong ngày hơn, rating cao hơn, cuối cùng random tie. MVP ưu tiên số chuyến thay số tiền. Chi tiết, fallback và test tại [User–Driver alignment](06-USER-DRIVER-ALIGNMENT.md). Chưa có auto-accept API hoặc rank thật được xác nhận; không bỏ cơ chế offer thủ công cho driver tắt auto-accept.
+Nguồn hiện hành: [thống nhất User–Driver](06-USER-DRIVER-ALIGNMENT.md), D-015/D-016/D-017/D-019/D-022. Các quy tắc dưới đây không khẳng định endpoint/dispatch đã tồn tại.
+
+- Tân sở hữu lõi Trip/Dispatch; Quyền sở hữu Driver/Vehicle/session/auth/online-offline/statistics/income và endpoint Driver. Endpoint Driver về Trip gọi chung Trip Service; shared files phải phối hợp trước khi sửa.
+- Car4 = Car, SeatCount 4; Car7 = Car, SeatCount 7; Motorcycle giữ dữ liệu Driver, không tự đặt thêm ràng buộc =2 cho phân nhóm User. Không trừ số chỗ/đổi enum.
+- **Trip/Trip DTO không có DriverSessionId; không tạo bảng/trường nối Trip–Session.** Trip/Dispatch chỉ dùng trạng thái Driver/phiên để kiểm tra eligibility; offline/expired không nhận mới và không tự hủy chuyến đang phục vụ.
+- Không triển khai aggregate phiên, thống kê thời gian/thu nhập, Closing/finalize/callback thay Quyền. Nếu Driver cần dữ liệu Trip, cung cấp qua interface chung được phối hợp đúng Phase. IDriverTripGateway/comment hiện hành còn giả định session linkage; đây là điểm phối hợp Phase 07, không phải lệnh thêm schema hoặc tự sửa Driver.
+- Auto-accept: eligibility hợp lệ trước, gần pickup/ETA trước, ít Completed trong ngày hơn, rating cao hơn, random khi tương đương; ngưỡng nhóm ETA có thể cấu hình. **Dispatch sở hữu daily Completed count cho ranking**, không dùng doanh thu MVP hoặc giả count=0 khi unavailable. Chi tiết metric/tolerance/fallback, preference, transaction/lock/constraint/TTL/retry chốt Phase 07.
+- Đề xuất SignalR offer + REST manual accept/reject; Backend có quyền tự gán khi auto-accept bật và đủ điều kiện. API/event cụ thể phối hợp Quyền, không xây trùng.
+- User xem driver/vehicle/plate/location/ETA sau gán, Driver xem customer/pickup/dropoff/route/fare cần thiết theo giai đoạn/quyền. Exact DTO chốt lúc triển khai.
+- Driver được xác nhận arrived/start/complete; User/Driver hủy theo policy. Backend kiểm tra actor/ownership/state/version, chống double assignment; FE không tự chuyển state.
+- Ưu tiên realtime/location hiện có, REST snapshot để reconnect/resume. Payload/hub/interval/privacy Phase 08; không mở role/ownership của hub Driver cho Customer.
+- 00-004 chỉ chốt nền tảng/phân công/dependencies. Chưa có code/test/UAT Dispatch thật; acceptance Phase 06–08 mới kiểm chứng concurrency, integration và realtime. Không để các chi tiết chưa đến Phase chặn nền tảng User độc lập.

@@ -1,0 +1,260 @@
+{
+  "time": "2026-12-22T09:28:07.068Z",
+  "appOrigin": "https://ymo-fe-user.vercel.app",
+  "backendOrigin": "https://ymo-be-devt.onrender.com",
+  "feCommit": "e5567c7193b8e4774a3e49d16c07efe3d19fcb82",
+  "mode": "Real DEV browser UAT; fresh headless Chrome profile; no mock/clock override",
+  "checks": [
+    {
+      "name": "empty form disabled",
+      "passed": true
+    },
+    {
+      "name": "password input masked",
+      "passed": true
+    },
+    {
+      "name": "responsive form 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 41,
+            "right": 279,
+            "height": 48
+          },
+          {
+            "left": 41,
+            "right": 279,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "responsive form 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 41,
+            "right": 349,
+            "height": 48
+          },
+          {
+            "left": 41,
+            "right": 349,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "responsive form 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 57,
+            "right": 711,
+            "height": 48
+          },
+          {
+            "left": 57,
+            "right": 711,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "responsive form 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 57,
+            "right": 375,
+            "height": 48
+          },
+          {
+            "left": 57,
+            "right": 375,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "responsive form 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "overflow": false,
+        "inputs": [
+          {
+            "left": 157,
+            "right": 475,
+            "height": 48
+          },
+          {
+            "left": 157,
+            "right": 475,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "keyboard reaches password",
+      "passed": true
+    },
+    {
+      "name": "keyboard reaches submit",
+      "passed": true
+    },
+    {
+      "name": "invalid credential401",
+      "passed": true
+    },
+    {
+      "name": "secret cleared after submit",
+      "passed": true
+    },
+    {
+      "name": "real browser DEV login200",
+      "passed": true
+    },
+    {
+      "name": "header follows active session",
+      "passed": true
+    },
+    {
+      "name": "session survives route navigation",
+      "passed": true
+    },
+    {
+      "name": "browser logout204",
+      "passed": true
+    },
+    {
+      "name": "real browser DEV login200",
+      "passed": true
+    },
+    {
+      "name": "cold reload restores Guest",
+      "passed": true
+    },
+    {
+      "name": "real browser DEV login200",
+      "passed": true
+    },
+    {
+      "name": "actual session expiry returns Guest",
+      "passed": true
+    },
+    {
+      "name": "real browser DEV login200",
+      "passed": true
+    },
+    {
+      "name": "offline logout clears local access",
+      "passed": true
+    },
+    {
+      "name": "real browser DEV login200",
+      "passed": true
+    },
+    {
+      "name": "browser logout204",
+      "passed": true
+    },
+    {
+      "name": "no runtime page errors",
+      "passed": true
+    },
+    {
+      "name": "no unexpected console errors",
+      "passed": true
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/customer/dev-session",
+      "status": 401
+    },
+    {
+      "path": "/api/customer/dev-session",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/identity",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/dev-session/logout",
+      "status": 204
+    },
+    {
+      "path": "/api/customer/dev-session",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/identity",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/dev-session",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/identity",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/dev-session",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/identity",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/dev-session/logout",
+      "status": 204
+    },
+    {
+      "path": "/api/customer/dev-session",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/identity",
+      "status": 200
+    },
+    {
+      "path": "/api/customer/dev-session/logout",
+      "status": 204
+    }
+  ],
+  "screenshots": [
+    "form-light-320.png",
+    "form-light-390.png",
+    "form-light-768.png",
+    "form-light-1024.png",
+    "form-light-1440.png",
+    "form-dark-1440.png",
+    "active-desktop.png",
+    "expired-desktop.png"
+  ],
+  "expectedConsoleErrors": 1,
+  "pageErrors": 0,
+  "unexpectedConsoleErrors": 0
+}
