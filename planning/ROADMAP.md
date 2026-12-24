@@ -52,10 +52,10 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 05-001 | Vehicle service contract và giá cước | BE + phối hợp | 00-004;04-002 | TODO | Mapping Car4 đúng SeatCount=4, Car7 đúng SeatCount=7; test giá trị 5/null bị loại khỏi 2 nhóm, nhóm Bike & fare rules; không sửa enum Driver tùy tiện |
-| 05-002 | Quote API authoritative | BE | 05-001 | TODO | quoteId/service/amount/currency/expiration; validation & TTL, regression |
-| 05-003 | UI chọn loại xe/quote | FE | 05-002;04-003 | TODO | 3 dịch vụ theo availability, giá/ETA, no service/stale quote/errors |
-| 05-004 | Quote integration tests trên DEV | FE+BE | 05-003 | TODO | FE→BE thật, server validates/tampered amount/TTL; Render/Vercel evidence |
+| 05-001 | Vehicle service contract và giá cước | BE + phối hợp | 00-004;04-002 | DONE | SeatCount exact 4/7; Bike+Car progressive approved tiers D-045; no Driver edits; boundary/mapping tests PASS. |
+| 05-002 | Quote API authoritative | BE | 05-001 | DONE | BE PR#12 merged dev fdaa3a6; 63 quote checks PASS; actual Render rates and ONE TWO_WHEELER quote HTTP200, TTL/tamper/route/service validation fixtures. |
+| 05-003 | UI chọn loại xe/quote | FE | 05-002;04-003 | DONE | FE dev2895949 Vercel SUCCESS; selected-mode real fare, car4/7 reuse, stale/expiry/errors, 5 widths PASS; excludes live driver availability and pickup ETA until Phase07. |
+| 05-004 | Quote integration tests trên DEV | FE+BE | 05-003 | DONE | Render actual 1,281m/6,405 VND; Vercel actual 20.9km/286,895 VND Car4/7. 63 BE +185 regression +105 FE checks PASS; Web expiry fixture PASS; native exports only, D-043 deferred. [Phase05 report](../reports/2026-12-24-PHASE-05.md). |
 
 ## Phase 06 — Đặt xe: xác nhận, thanh toán/ưu đãi
 

@@ -1,0 +1,16 @@
+{
+  "deploymentCommit": "289594997537b393e6e6bae6853128cb66e997e8",
+  "vercelStatus": "success",
+  "publicHost": "https://ymo-fe-user.vercel.app/",
+  "flow": "Home public test landmarks → booking → selected car4 → car7",
+  "distanceDisplayed": "20,9 km",
+  "durationDisplayed": "41 phút",
+  "car4AmountVnd": 286895,
+  "car7AmountVnd": 286895,
+  "car7SwitchPreserved": true,
+  "unselectedBikeLabel": "Chọn để tính",
+  "map": "Google Embed rendered",
+  "fareExpiryNotice": "5 minutes",
+  "finalBookingNotClicked": true,
+  "note": "Observed actual public UI; no quote token, PII, precise endpoints or private identifiers stored. Exact reuse/expiry separately verified with fixture."
+}

@@ -1,0 +1,41 @@
+{
+  "mode": "synthetic-api-gps-fixtures",
+  "liveGoogle": false,
+  "results": [
+    {
+      "width": 320,
+      "searchCalls": 3,
+      "detailCalls": 2,
+      "reverseCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 360,
+      "searchCalls": 3,
+      "detailCalls": 2,
+      "reverseCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "searchCalls": 3,
+      "detailCalls": 2,
+      "reverseCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "searchCalls": 3,
+      "detailCalls": 2,
+      "reverseCalls": 2,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "searchCalls": 3,
+      "detailCalls": 2,
+      "reverseCalls": 2,
+      "passed": true
+    }
+  ]
+}

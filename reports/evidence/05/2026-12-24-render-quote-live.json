@@ -1,0 +1,60 @@
+{
+  "httpStatus": 200,
+  "rates": {
+    "status": "available",
+    "source": "approved-dev-default",
+    "currency": "VND",
+    "tiers": [
+      {
+        "vehicle": "motorcycle",
+        "fromDistanceMeters": 0,
+        "toDistanceMeters": 5000,
+        "pricePerKm": 5000
+      },
+      {
+        "vehicle": "motorcycle",
+        "fromDistanceMeters": 5000,
+        "toDistanceMeters": null,
+        "pricePerKm": 10000
+      },
+      {
+        "vehicle": "car",
+        "fromDistanceMeters": 0,
+        "toDistanceMeters": 5000,
+        "pricePerKm": 12000
+      },
+      {
+        "vehicle": "car",
+        "fromDistanceMeters": 5000,
+        "toDistanceMeters": 15000,
+        "pricePerKm": 15000
+      },
+      {
+        "vehicle": "car",
+        "fromDistanceMeters": 15000,
+        "toDistanceMeters": null,
+        "pricePerKm": 13000
+      }
+    ]
+  },
+  "quotePreview": {
+    "httpStatus": 200,
+    "fareStatus": "available",
+    "fareSource": "approved-dev-default",
+    "route": {
+      "travelMode": "TWO_WHEELER",
+      "distanceMeters": 1281,
+      "durationSeconds": 401
+    },
+    "quotes": [
+      {
+        "serviceId": "motorbike",
+        "amount": 6405,
+        "currency": "VND",
+        "expiresAt": "2026-12-24T03:04:29.9978389+00:00"
+      }
+    ],
+    "containsOpaqueToken": true
+  },
+  "note": "Actual DEV; quote IDs, geometry and coordinates omitted. No DB writes, Trip or payment; one valid preview provider call."
+}
