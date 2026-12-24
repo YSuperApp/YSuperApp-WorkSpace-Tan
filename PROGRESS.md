@@ -1,8 +1,11 @@
 # YMo User — Tiến độ dự án
 
-Cập nhật 23/12/2026 (Asia/Ho_Chi_Minh). **13/47 DONE; 1 IN_PROGRESS; 1 BLOCKED; 32 TODO.** Số lượng task, không phải khối lượng/thời gian.
+Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **13/47 DONE; 1 IN_PROGRESS; 2 BLOCKED; 31 TODO.** Số lượng task, không phải khối lượng/thời gian.
 
-**Checkpoint mới — popup & key chính chủ (23/12):** FE deve7199f0/Vercel SUCCESS (BDUadMirCjBWksGb7Fx2vJrHJKBp); popup nổi dưới ô 6px, không đổi geometry pickup/destination/submit; fixture320/360/768/1024/1440, 95/95 node, lint/typecheck/Web export PASS. Public live Google 5 gợi ý FPT + 5 Tôn Đức Thắng, details và /booking selected stops PASS. D-042: Render Live với key YMo-Backend-Dev qua Dispatch__GoogleRoutesApiKey, bỏ CustomerPlaces__ApiKey override; Vercel đã đổi key Web/Android/iOS chính chủ, Web restriction exact Vercel/localhost. Live iframe dùng đúng key Web mới nhưng Google từ chối vì Maps Embed API chưa kích hoạt, Cloud đòi cấu hình Maps Billing riêng (India); không đổi Billing. Native signed device và live reverse chưa kiểm chứng; tổng 13/47 DONE, 03-003 IN_PROGRESS, 03-002 BLOCKED. Hướng dẫn rotation tại FE docs/GOOGLE-MAPS-CONFIG.md; không đổi source/triển khai Driver.
+**Checkpoint 24/12 — Phase 03:** FE `dev7b82d69` Vercel SUCCESS (5e3tgHRD1RvSBU8vzmp5H4FKu9K1). Code hoàn thiện picker riêng khỏi Embed, Home 2 nút ghim 44px, reverse tọa độ/fallback, đồng bộ selected stops, GPS và popup. 97/97 Node, lint/typecheck/Web + Android/iOS bundle exports, 5-width location fixture, 17-width responsive + 4 failure scenarios PASS. Public live FPT/Tôn Đức Thắng autocomplete/details → booking → Google Embed route PASS; live SDK picker Permission Denied (fallback nhập tay PASS), reverse HTTP503/Render BILLING_REQUIRED. Native signed-device UAT chưa có. **03-002 và 03-003 BLOCKED; 03-004 IN_PROGRESS; 03-001 DONE.** Không đổi BE, Driver, key hoặc Billing. Nghiệm thu còn thiếu đúng Google Maps JS Web, Geocoding backend và device Android/iOS. [Báo cáo & bằng chứng](reports/2026-12-24-PHASE-03.md). Các checkpoint cũ bên dưới là lịch sử.
+
+
+**Checkpoint 23/12 — popup & key chính chủ (lịch sử):** FE deve7199f0/Vercel SUCCESS (BDUadMirCjBWksGb7Fx2vJrHJKBp); popup nổi dưới ô 6px, không đổi geometry pickup/destination/submit; fixture320/360/768/1024/1440, 95/95 node, lint/typecheck/Web export PASS. Public live Google 5 gợi ý FPT + 5 Tôn Đức Thắng, details và /booking selected stops PASS. D-042: Render Live với key YMo-Backend-Dev qua Dispatch__GoogleRoutesApiKey, bỏ CustomerPlaces__ApiKey override; Vercel đã đổi key Web/Android/iOS chính chủ, Web restriction exact Vercel/localhost. Live iframe dùng đúng key Web mới nhưng Google từ chối vì Maps Embed API chưa kích hoạt, Cloud đòi cấu hình Maps Billing riêng (India); không đổi Billing. Native signed device và live reverse chưa kiểm chứng; tổng 13/47 DONE, 03-003 IN_PROGRESS, 03-002 BLOCKED. Hướng dẫn rotation tại FE docs/GOOGLE-MAPS-CONFIG.md; không đổi source/triển khai Driver.
 
 **Checkpoint trước 03-003 (23/12):** FE dev2a5fe36/Vercel SUCCESS. Bản tìm theo từng ký tự (2+, debounce 300ms), GPS 1 chạm trực tiếp không reverse;95/95 node tests + lint/typecheck/web export + browser fixture320/768/1440 PASS. D-041: owner duyệt key backend 3 API, Render CustomerPlaces__ApiKey override riêng (không đổi Dispatch/Driver), re-deploy Live. Public Vercel tìm “Đại học F” → “Đại học FPT Hồ Chí Minh”, chọn FPT/Tôn Đức Thắng ở 2 ô và /booking selected stops PASS với API thật. Live reverse/map-pin và native device UAT chưa thực hiện, 03-003 IN_PROGRESS, 13/47 DONE. Bằng chứng WORK-LOG; checkpoint trước bên dưới là lịch sử.
 
@@ -52,7 +55,7 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 
 FE trên dev, BE trên Tan, workspace trên main. Không thay code Driver/Quyen; shared Program.cs chỉ thêm Customer registration đã được owner duyệt. Không tạo native project/sign/publish store, không thay dashboard settings trong02-001. Tài liệu workspace đang local. FE đã commit/push dev da49b7c theo quyền được cấp; Vercel đã Ready đúng SHA; public HTTP/browser smoke PASS. Nhánh dev/Tan là nhánh lâu dài, không xóa.
 
-Nguồn: [ROADMAP](planning/ROADMAP.md), [WORK-LOG](WORK-LOG.md), [DECISIONS](DECISIONS.md). Còn 38 task chưa DONE; chưa có Customer E2E/native device evidence.
+Nguồn: [ROADMAP](planning/ROADMAP.md), [WORK-LOG](WORK-LOG.md), [DECISIONS](DECISIONS.md). Checkpoint nền tảng trước đây: còn 38 task chưa DONE; chưa có Customer E2E/native device evidence. Xem tổng hiện hành đầu tài liệu.
 
 
 

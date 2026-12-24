@@ -1,0 +1,110 @@
+{
+  "mode": "synthetic-fixtures",
+  "results": [
+    {
+      "scenario": "denied",
+      "status": "PASS",
+      "sdkRequests": 0
+    },
+    {
+      "scenario": "unavailable",
+      "status": "PASS",
+      "sdkRequests": 0
+    },
+    {
+      "scenario": "timeout",
+      "status": "PASS",
+      "sdkRequests": 0
+    },
+    {
+      "scenario": "sdk-denied",
+      "status": "PASS",
+      "sdkRequests": 1
+    },
+    {
+      "width": 320,
+      "status": "PASS",
+      "cardHeight": 306
+    },
+    {
+      "width": 360,
+      "status": "PASS",
+      "cardHeight": 286
+    },
+    {
+      "width": 375,
+      "status": "PASS",
+      "cardHeight": 286
+    },
+    {
+      "width": 390,
+      "status": "PASS",
+      "cardHeight": 286
+    },
+    {
+      "width": 412,
+      "status": "PASS",
+      "cardHeight": 286
+    },
+    {
+      "width": 430,
+      "status": "PASS",
+      "cardHeight": 286
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "cardHeight": 298
+    },
+    {
+      "width": 600,
+      "status": "PASS",
+      "cardHeight": 298
+    },
+    {
+      "width": 768,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 820,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1024,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1280,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1366,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1440,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1600,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 1920,
+      "status": "PASS",
+      "cardHeight": 300
+    },
+    {
+      "width": 2560,
+      "status": "PASS",
+      "cardHeight": 300
+    }
+  ]
+}
