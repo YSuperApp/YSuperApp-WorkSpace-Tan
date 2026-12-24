@@ -1,0 +1,79 @@
+{
+  "renderCommit": "67e5b6a7f723e26d71e1a890b83df9bc4c182506",
+  "renderDeploy": "Live after environment updated initializer false",
+  "httpStatus": 200,
+  "rates": {
+    "status": "available",
+    "source": "database",
+    "currency": "VND",
+    "tiers": [
+      {
+        "vehicle": "motorcycle",
+        "fromDistanceMeters": 0,
+        "toDistanceMeters": 5000,
+        "pricePerKm": 6000
+      },
+      {
+        "vehicle": "motorcycle",
+        "fromDistanceMeters": 5000,
+        "toDistanceMeters": 15000,
+        "pricePerKm": 5500
+      },
+      {
+        "vehicle": "motorcycle",
+        "fromDistanceMeters": 15000,
+        "toDistanceMeters": null,
+        "pricePerKm": 5000
+      },
+      {
+        "vehicle": "car4",
+        "fromDistanceMeters": 0,
+        "toDistanceMeters": 5000,
+        "pricePerKm": 14000
+      },
+      {
+        "vehicle": "car4",
+        "fromDistanceMeters": 5000,
+        "toDistanceMeters": 15000,
+        "pricePerKm": 12000
+      },
+      {
+        "vehicle": "car4",
+        "fromDistanceMeters": 15000,
+        "toDistanceMeters": null,
+        "pricePerKm": 10000
+      },
+      {
+        "vehicle": "car7",
+        "fromDistanceMeters": 0,
+        "toDistanceMeters": 5000,
+        "pricePerKm": 16000
+      },
+      {
+        "vehicle": "car7",
+        "fromDistanceMeters": 5000,
+        "toDistanceMeters": 15000,
+        "pricePerKm": 14000
+      },
+      {
+        "vehicle": "car7",
+        "fromDistanceMeters": 15000,
+        "toDistanceMeters": null,
+        "pricePerKm": 12000
+      }
+    ],
+    "minimumBillableDistanceMeters": 2000
+  },
+  "persistedAfterDisableAndRedeploy": true,
+  "publicWeb": {
+    "commit": "dc1eb9f1617899538861736c0a84869d0c8a4d44",
+    "displayDistance": "20,9 km",
+    "duration": "41 phút",
+    "car4Vnd": 249150,
+    "car7Vnd": 290980,
+    "selectedCar7TotalVnd": 290980,
+    "minimum2kmNotice": true,
+    "finalBookingNotClicked": true
+  },
+  "note": "Only actual public rates and sanitized UI values; no credentials, quote IDs, coordinates or user data."
+}
