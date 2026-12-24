@@ -70,7 +70,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | TODO | Eligibility, location, same DriverProfiles lock, không bảng nối phiên, common interface với Driver cần phối hợp, không triển khai thống kê phiên thay Quyền (D-022); Dispatch daily count phục vụ ranking, preference/TTL/lock/ETA tolerance chốt với Driver |
+| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | IN_PROGRESS | Eligibility, location, same DriverProfiles lock, không bảng nối phiên, common interface với Driver cần phối hợp, không triển khai thống kê phiên thay Quyền (D-022); Dispatch daily count phục vụ ranking, preference/TTL/lock/ETA tolerance chốt với Driver |
 | 07-002 | Dispatch orchestration/idempotent assignment | BE + phối hợp | 07-001;06-002 | TODO | Lock race, accept/reject/timeout, no double assignment; auto-accept: near-tier → completed today ASC → rating DESC → random tie; test và tích hợp Driver |
 | 07-003 | Tìm kiếm, không có tài xế, retry/đổi xe/hủy | FE | 07-002;06-004 | TODO | Searching UI, no driver timeout, retry/quote refresh, cancel; không giả thành công |
 | 07-004 | Customer ↔ Driver dispatch DEV UAT | FE+BE + phối hợp | 07-003 | TODO | Tài xế test hợp lệ, assign/timeout/cancel, hai phía thống nhất dữ liệu; bằng chứng thực |

@@ -1,8 +1,10 @@
 # YMo User — Tiến độ dự án
 
-Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **25/47 DONE; 0 IN_PROGRESS; 2 BLOCKED (hoãn theo D-043); 20 TODO.** Số lượng task, không phải khối lượng/thời gian.
+Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **25/47 DONE; 1 IN_PROGRESS; 2 BLOCKED (hoãn theo D-043); 19 TODO.** Số lượng task, không phải khối lượng/thời gian.
 
-**Checkpoint Phase06 (24/12, hiện hành):** 06-001–004 DONE theo core DEV D-043/D-048. BE PR#14 dev/Tan bb51c89; verified additive migration and cash-only customer booking in existing Trip/Fare, owner-bound quotes, transaction lock, pending-dispatch state isolated from Driver matching. PostgreSQL16 HTTP 36 PASS, fare DB 13 PASS, quote73/route83/places102 PASS. FE dev84e107e test-only successor of ef7f9e69 (Vercel live application), 107/107 Node, lint/typecheck, Web/Android/iOS exports, six guest booking layouts + mobile authenticated lost-response recovery PASS. Real Render test 11/11; public route 930m, ô tô 4 chỗ 28.000đ correct minimum, create pending/cancel/version/active/idempotent passed. Real Vercel UI signed-in quote→confirm→pending→cancel→logout passed. Two controlled DEV test trips cancelled, no payment or driver assignment; original DEV account unchanged. No production rollout. 25/47 overall, Phase07 next (Customer–Driver contract first). [Báo cáo Phase06](reports/2026-12-24-PHASE-06.md).
+**Checkpoint Phase07 (24/12, hiện hành):** 07-001 IN_PROGRESS: rà soát HEAD, hợp đồng Dispatch–Driver, eligibility, lock/order, offer và ranking. Chưa kích hoạt matcher hoặc gán tài xế; cần phối hợp Quyền trước thay đổi hợp đồng dùng chung.
+
+**Checkpoint Phase06 (24/12, đã hoàn thành):** 06-001–004 DONE theo core DEV D-043/D-048. BE PR#14 dev/Tan bb51c89; verified additive migration and cash-only customer booking in existing Trip/Fare, owner-bound quotes, transaction lock, pending-dispatch state isolated from Driver matching. PostgreSQL16 HTTP 36 PASS, fare DB 13 PASS, quote73/route83/places102 PASS. FE dev84e107e test-only successor of ef7f9e69 (Vercel live application), 107/107 Node, lint/typecheck, Web/Android/iOS exports, six guest booking layouts + mobile authenticated lost-response recovery PASS. Real Render test 11/11; public route 930m, ô tô 4 chỗ 28.000đ correct minimum, create pending/cancel/version/active/idempotent passed. Real Vercel UI signed-in quote→confirm→pending→cancel→logout passed. Two controlled DEV test trips cancelled, no payment or driver assignment; original DEV account unchanged. No production rollout. 25/47 overall, Phase07 next (Customer–Driver contract first). [Báo cáo Phase06](reports/2026-12-24-PHASE-06.md).
 
 **Checkpoint Phase05 — bảng giá v2 (24/12, giá hiện hành; tiến độ lịch sử):** Owner duyệt agent điều chỉnh D-047. Bike 6k/5.5k/5k; Car4 14k/12k/10k; Car7 16k/14k/12k theo 0–5/5–15/>15km; min billable 2km (12k/28k/32k). BE PR#13 dev/Tan67e5b6a, migration chỉ FareRateTiers; isolated PostgreSQL16 12 checks PASS, Release0 warn/error, quote73 + Places102 + Routes83 PASS. Render rates actual HTTP200 source=database 9 rows; explicit DEV initializer tắt false, redeploy Live và verify lại đủ 9 rows. FE devdc1eb9f Vercel SUCCESS, 105/105 Node, lint/typecheck, Web/Android/iOS exports, 5 route widths +6 booking layouts PASS. Public actual 20,9 km/41 phút: Car4 249.150đ, Car7 290.980đ, chuyển xe đúng giá; chưa tạo Trip/payment. Production rollout riêng, no Driver enum/workflow/key/Billing/main/Quyen change. Phase05 remains 4/4 DONE, 21/47 overall; tiếp Phase06. [Báo cáo v2](reports/2026-12-24-FARE-TARIFF-V2.md).
 
@@ -32,14 +34,14 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 | 03 | Trang chủ, bản đồ, vị trí | 2/4 | BLOCKED (hoãn 2 gate, core accepted D-043) |
 | 04 | Điểm đón và tuyến đường | 3/3 | DONE (core scoped D-043) |
 | 05 | Loại xe và giá dự kiến | 4/4 | DONE (core DEV) |
-| 06 | Đặt xe: xác nhận, thanh toán/ưu đãi | 0/4 | TODO |
-| 07 | Tìm và ghép nối tài xế | 0/4 | TODO |
+| 06 | Đặt xe: xác nhận, thanh toán/ưu đãi | 4/4 | DONE (core DEV D-043/D-048) |
+| 07 | Tìm và ghép nối tài xế | 0/4 | IN_PROGRESS (07-001) |
 | 08 | Theo dõi chuyến và realtime | 0/4 | TODO |
 | 09 | Hoàn thành, thanh toán và đánh giá | 0/4 | TODO |
 | 10 | Lịch sử, hồ sơ, hỗ trợ | 0/3 | TODO |
 | 11 | UAT, mobile builds và tích hợp | 0/5 | TODO |
 
-## Quyết định và bằng chứng
+## Quyết định và bằng chứng (các checkpoint bên dưới là lịch sử)
 
 - [Alignment hiện hành](docs/06-USER-DRIVER-ALIGNMENT.md): giữ Motorcycle/Car4=4/Car7=7 danh nghĩa; không DriverSessionId/bảng nối Trip–Session; toàn bộ Driver/session/statistics/activity/income do Quyền. Dispatch chỉ đọc trạng thái Driver/phiên và tự đếm daily Completed cho ranking. D-022 supersede đề xuất aggregate phiên; không sửa code/shared BE của Quyền.
 - [00-003 DEV](reports/2026-12-22-DEV-BASELINE.md): FE fce68b7 đã Vercel success đúng dev/SHA; root/deep link/assets/browser smoke PASS, Render health 200, BE build PASS.
