@@ -1,0 +1,15 @@
+{
+  "fixture": false,
+  "liveRender": true,
+  "test": "one public-coordinate route request",
+  "status": 200,
+  "travelMode": "TWO_WHEELER",
+  "distanceMeters": 1281,
+  "durationSeconds": 401,
+  "polylineLength": 81,
+  "cors": "https://ymo-fe-user.vercel.app",
+  "cacheControl": "no-store,no-cache",
+  "equalEndpointsStatus": 400,
+  "equalEndpointsCode": "ROUTE_INPUT_INVALID",
+  "driverOrTripMutation": false
+}

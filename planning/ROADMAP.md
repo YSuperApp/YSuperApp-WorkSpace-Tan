@@ -36,17 +36,17 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
 | 03-001 | Spike và chốt map/search/routing provider | FE+BE | 00-003 | DONE | Owner selected Google (D-032/D-033); VN/pricing/quota/terms/platform-key/SDK58 review complete, config and all-platform bundle checks PASS. Evidence reports/2026-12-23-GOOGLE-MAPS.md. Real render/Billing/native UAT tracked03-002/11, not claimed passed. |
-| 03-002 | Bản đồ Web/Native + GPS permission/fallback | FE | 03-001;01-003 | BLOCKED | FE dev7b82d69 Vercel SUCCESS; picker SDK riêng khỏi Embed, GPS/manual fallback, fixture và Android/iOS bundle PASS. Live Embed route PASS; Google Maps JavaScript picker Permission Denied, native signed device chưa test. Cần Web key được cấp quyền Maps JS và native device UAT. |
-| 03-003 | Địa điểm, geocoding và tìm kiếm | FE+BE | 03-001;01-004 | BLOCKED | FE dev7b82d69: autocomplete/details live FPT/Tôn Đức Thắng + selected stops PASS. Pin/session/cancel/reverse→tọa độ fallback code & 5-width fixture PASS; live reverse HTTP503 PLACES_UNAVAILABLE, Render provider BILLING_REQUIRED. Cần Geocoding authorization + live pin/native nghiệm thu. |
-| 03-004 | Trang chủ map-first và chọn điểm đến | FE | 03-002;03-003 | IN_PROGRESS | Hai nút ghim 44px, popup không dịch input, responsive 17 widths 320–2560, booking selected stops, 97/97 node PASS; Vercel live Places→booking→Embed PASS, SDK fallback PASS; full Web map-pin/native happy path còn phụ thuộc03-002/03-003. |
+| 03-002 | Bản đồ Web/Native + GPS permission/fallback | FE | 03-001;01-003 | BLOCKED | D-043 owner hoãn Maps JS Web Permission Denied và native signed device UAT, không chặn core. FE dev7b82d69: Google Embed route live PASS; picker/GPS/manual fallback fixtures + Android/iOS bundle PASS; chưa full provider/device. |
+| 03-003 | Địa điểm, geocoding và tìm kiếm | FE+BE | 03-001;01-004 | BLOCKED | D-043 owner hoãn live reverse HTTP503/BILLING_REQUIRED và live pin/native. Autocomplete/details live, selected stops và manual/GPS/pin fallback fixtures PASS; giữ gate chưa đạt, không chặn core Phase04. |
+| 03-004 | Trang chủ map-first và chọn điểm đến | FE | 03-002;03-003 | DONE | D-043 nghiệm thu core: Home 2 pin 44px, anchored popup, 17 widths, live Places→booking→Embed PASS; FE dev7b82d69 và Phase04 bdacd0b. Google SDK/reverse/native gate hoãn tại03-002/003/11; không claim full live native. |
 
 ## Phase 04 — Điểm đón và tuyến đường
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 04-001 | Chọn/xác nhận điểm đón và điểm đến | FE | 03-004 | TODO | Nhập tay/kéo pin/sửa, validate điểm khác nhau, restore draft |
-| 04-002 | Routing provider và typed route contract | FE+BE | 03-001;04-001 | TODO | Polyline/distance/duration authoritative, lỗi no route/rate limit; route tests |
-| 04-003 | Hiển thị lộ trình và chỉnh sửa điểm | FE | 04-002 | TODO | Fit map, distance/ETA, edit invalidates stale route/quote; web/mobile smoke |
+| 04-001 | Chọn/xác nhận điểm đón và điểm đến | FE | 03-004 | DONE | FE devbdacd0b Vercel SUCCESS, validate và exact coordinate, sửa/restore draft + return Home, native picker drag code, 101/101 node + browser 5 widths (Embed/SDK fixtures), public correct selected stops PASS. Native/real Maps JS UAT deferred D-043. |
+| 04-002 | Routing provider và typed route contract | FE+BE | 03-001;04-001 | DONE | BE PR#11 dev/Tan e6be7e5: Customer route preview POST, bounded Google Routes typed metrics/polyline, no-route/429/503, shared budget, 83 route +102 Places checks/build PASS. Render actual TWO_WHEELER HTTP200 1281m/401s with geometry; FE actual DRIVE 20.8km/41min; no Driver/DB/key/Billing changes. |
+| 04-003 | Hiển thị lộ trình và chỉnh sửa điểm | FE | 04-002 | DONE | FE bdacd0b Vercel SUCCESS; real Places→booking→Google Embed + DRIVE distance/time PASS; car4→car7 giữ tuyến; route path/fit and stale edit/no route/429/503/retry fixtures 10 cases, 6 booking/5 Places regressions. Android/iOS bundles PASS; signed/native and Web SDK live gate deferred D-043. |
 
 ## Phase 05 — Loại xe và giá dự kiến
 

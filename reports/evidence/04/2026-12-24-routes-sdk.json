@@ -1,0 +1,35 @@
+{
+  "fixture": true,
+  "results": [
+    {
+      "width": 320,
+      "requests": 9,
+      "mode": "sdk",
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "requests": 9,
+      "mode": "sdk",
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "requests": 9,
+      "mode": "sdk",
+      "status": "PASS"
+    },
+    {
+      "width": 1024,
+      "requests": 9,
+      "mode": "sdk",
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "requests": 9,
+      "mode": "sdk",
+      "status": "PASS"
+    }
+  ]
+}

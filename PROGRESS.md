@@ -1,6 +1,9 @@
 # YMo User — Tiến độ dự án
 
-Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **13/47 DONE; 1 IN_PROGRESS; 2 BLOCKED; 31 TODO.** Số lượng task, không phải khối lượng/thời gian.
+Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **17/47 DONE; 0 IN_PROGRESS; 2 BLOCKED (hoãn theo D-043); 28 TODO.** Số lượng task, không phải khối lượng/thời gian.
+
+**Checkpoint Phase04 (24/12, hiện hành):** D-043 Tân duyệt hoãn Maps JS/reverse/native của Phase03, không chặn core. 03-004 DONE theo core acceptance; 03-002/003 BLOCKED hoãn. **Phase04 3/3 DONE theo phạm vi core đã duyệt.** BE PR#11 dev/Tan e6be7e5 deployed (actual endpoint 400 invalid, 200 TWO_WHEELER 1281m/401s + actual geometry); FE devbdacd0b Vercel SUCCESS, 101/101 node/lint/typecheck/Web+Android+iOS export PASS, Embed/SDK route fixtures 10 cases, Places5/booking6 PASS. Actual public FPT/Tôn Đức Thắng→booking selected coordinates + Google Embed, DRIVE **20,8 km / 41 phút**, đổi Car4→Car7 giữ route, không có console error hoặc tạo Trip. Native signed-device/real SDK chưa nghiệm thu, D-043 trước release. Không đổi Driver, DB, key, Billing. Tiếp theo Phase05: giá cước và quote authoritative ([report](reports/2026-12-24-PHASE-04.md)). Các checkpoint dưới là lịch sử.
+
 
 **Checkpoint 24/12 — Phase 03:** FE `dev7b82d69` Vercel SUCCESS (5e3tgHRD1RvSBU8vzmp5H4FKu9K1). Code hoàn thiện picker riêng khỏi Embed, Home 2 nút ghim 44px, reverse tọa độ/fallback, đồng bộ selected stops, GPS và popup. 97/97 Node, lint/typecheck/Web + Android/iOS bundle exports, 5-width location fixture, 17-width responsive + 4 failure scenarios PASS. Public live FPT/Tôn Đức Thắng autocomplete/details → booking → Google Embed route PASS; live SDK picker Permission Denied (fallback nhập tay PASS), reverse HTTP503/Render BILLING_REQUIRED. Native signed-device UAT chưa có. **03-002 và 03-003 BLOCKED; 03-004 IN_PROGRESS; 03-001 DONE.** Không đổi BE, Driver, key hoặc Billing. Nghiệm thu còn thiếu đúng Google Maps JS Web, Geocoding backend và device Android/iOS. [Báo cáo & bằng chứng](reports/2026-12-24-PHASE-03.md). Các checkpoint cũ bên dưới là lịch sử.
 
@@ -20,8 +23,8 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 | 00 | Khởi tạo quản trị dự án | 4/4 | DONE |
 | 01 | Nền tảng FE universal | 4/4 | DONE |
 | 02 | Customer session & SuperApp adapter | 4/4 | DONE |
-| 03 | Trang chủ, bản đồ, vị trí | 1/4 | BLOCKED |
-| 04 | Điểm đón và tuyến đường | 0/3 | TODO |
+| 03 | Trang chủ, bản đồ, vị trí | 2/4 | BLOCKED (hoãn 2 gate, core accepted D-043) |
+| 04 | Điểm đón và tuyến đường | 3/3 | DONE (core scoped D-043) |
 | 05 | Loại xe và giá dự kiến | 0/4 | TODO |
 | 06 | Đặt xe: xác nhận, thanh toán/ưu đãi | 0/4 | TODO |
 | 07 | Tìm và ghép nối tài xế | 0/4 | TODO |
