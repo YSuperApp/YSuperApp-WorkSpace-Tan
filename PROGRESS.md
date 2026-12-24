@@ -1,8 +1,8 @@
 # YMo User — Tiến độ dự án
 
-Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **25/47 DONE; 0 IN_PROGRESS; 3 BLOCKED (2 hoãn D-043 + 07-001 review/build/test); 19 TODO.** Số lượng task, không phải khối lượng/thời gian.
+Cập nhật 24/12/2026 (Asia/Ho_Chi_Minh). **25/47 DONE; 0 IN_PROGRESS; 6 BLOCKED (2 hoãn D-043 + 4 Phase07 chờ nghiệm thu); 16 TODO.** Số lượng task, không phải khối lượng/thời gian.
 
-**Checkpoint Phase07 (24/12, hiện hành):** 07-001 BLOCKED tại review/build/test; D-049 Tân bỏ cấm liên kết Trip–Session, reuse TripAssignment.DriverSessionId hiện có, giữ quyền sở hữu Driver của Quyền. Đã review BE dev bb51c89, Quyen e8c8e49, FE Driver main 7e72bc7, FE User dev84e107e; 20/20 static source assertions. BE Tan ac6dce8 [PR#15 draft](https://github.com/YSuperApp/YMo-BE/pull/15): exact seat guard trước Google matrix và khi offer/accept dưới lock, giữ legacy; 19 unit/theory cases +2 PostgreSQL methods đã viết, chưa chạy (runner thiếu .NET/PG/Redis). 5/5 committed files verified. Cần review Quyền và test trước merge; matching chưa bật, 07-002–004 vẫn TODO. [Contract/evidence/bước kế](reports/2026-12-24-PHASE-07-001.md).
+**Checkpoint Phase07 (24/12, hiện hành):** Đã thiết lập .NET8/PG17/Redis8/Node24/Chromium cục bộ; PR#15 head ban đầu ac6dce8 Release 0 warning/error, 21/21 guard +85/85 regression PASS. Tiếp tục BE Tan [ac6876c](https://github.com/YSuperApp/YMo-BE/commit/ac6876cf37fcdf318fff3f491594880d43271c0d) [PR#15](https://github.com/YSuperApp/YMo-BE/pull/15) ready for review, đã request Quyen-Peter: gate false mặc định, exact vehicle, ranking D-019/D-050, version/Arrived/owner-only driver summary, cancel + Redis cleanup. 27/27 focused, full 91/91 isolated rerun, 36/36 HTTP booking regression PASS. D-049 reuse TripAssignment.DriverSessionId; không thêm schema/Driver session logic. FE dev [b93131e](https://github.com/YSuperApp/YMo-FE-User/commit/b93131eabb152bca26502bd098126f1a77f646e0): searching/unmatched/retry/assigned/arrived + cancel, lint/typecheck, 109/109 Node, Web/Android/iOS exports, Phase06 + Phase07 Chromium browser fixtures PASS; Vercel deploying exact SHA — [status pending](https://vercel.com/tdrake11s-projects/ymo-fe-user/BFBe2SZrpFek2BfctzurmqM9HjRz) tại checkpoint. 07-001–003 code implemented; 07-004 DEV UAT chưa chạy. **07-001–004 BLOCKED** chờ review/merge, DEV Redis/Google và test driver/customer; không tự bật dispatch, không coi local mock là DEV acceptance. [Báo cáo Phase07](reports/2026-12-24-PHASE-07.md).
 
 **Checkpoint Phase06 (24/12, đã hoàn thành):** 06-001–004 DONE theo core DEV D-043/D-048. BE PR#14 dev/Tan bb51c89; verified additive migration and cash-only customer booking in existing Trip/Fare, owner-bound quotes, transaction lock, pending-dispatch state isolated from Driver matching. PostgreSQL16 HTTP 36 PASS, fare DB 13 PASS, quote73/route83/places102 PASS. FE dev84e107e test-only successor of ef7f9e69 (Vercel live application), 107/107 Node, lint/typecheck, Web/Android/iOS exports, six guest booking layouts + mobile authenticated lost-response recovery PASS. Real Render test 11/11; public route 930m, ô tô 4 chỗ 28.000đ correct minimum, create pending/cancel/version/active/idempotent passed. Real Vercel UI signed-in quote→confirm→pending→cancel→logout passed. Two controlled DEV test trips cancelled, no payment or driver assignment; original DEV account unchanged. No production rollout. 25/47 overall, Phase07 next (Customer–Driver contract first). [Báo cáo Phase06](reports/2026-12-24-PHASE-06.md).
 
@@ -35,7 +35,7 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 | 04 | Điểm đón và tuyến đường | 3/3 | DONE (core scoped D-043) |
 | 05 | Loại xe và giá dự kiến | 4/4 | DONE (core DEV) |
 | 06 | Đặt xe: xác nhận, thanh toán/ưu đãi | 4/4 | DONE (core DEV D-043/D-048) |
-| 07 | Tìm và ghép nối tài xế | 0/4 | BLOCKED (07-001: review/build/test; draft PR#15) |
+| 07 | Tìm và ghép nối tài xế | 0/4 | BLOCKED (code 07-001–003; PR#15 ready/review Quyền; UAT DEV chưa chạy) |
 | 08 | Theo dõi chuyến và realtime | 0/4 | TODO |
 | 09 | Hoàn thành, thanh toán và đánh giá | 0/4 | TODO |
 | 10 | Lịch sử, hồ sơ, hỗ trợ | 0/3 | TODO |
@@ -57,7 +57,7 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 ## Phụ thuộc còn lại theo Phase
 
 - 01-004 đã gỡ blocker: Render key5 exact FE origin, keys1–4 giữ nguyên; CORS/preflight/auth/negative-origin PASS. Vercel EXPO_PUBLIC_API_BASE_URL đã lưu, environment tracks dev dù mang nhãn Production; MFA hoàn tất trực tiếp, redeploy HLh3fd8w2YwuJ4YDkpdc38uCx8pA Ready đúng da49b7c và smoke PASS.
-- 07 (hiện hành): D-049 resolved linkage; PR#15 draft exact seat filter, cần runner .NET8/PG/Redis, phối hợp Quyền về pending notification, ranking/TTL/activation, cancel/version. Giữ gateway và thống kê phiên Driver; không bật điều phối trước acceptance.
+- 07 (hiện hành): runner đã sẵn sàng và BE tests pass; PR#15 chờ Quyền review shared notification/ranking/TTL/activation/cancel/version, sau đó merge Tan→dev đúng quy tắc. Kiểm tra Render Redis/Google pickup matrix, Vercel SHA và UAT thật với tài xế/customer test được phép. Gate mặc định false; không bật trước khi có kế hoạch UAT đã thống nhất.
 - 08: location/hub/payload/frequency/privacy và reconnect theo phạm vi đã chốt.
 - D-013/Phase 11: identifiers/account/signing/device access và native builds thực tế; không chặn nền tảng UI.
 - Provider/fare/payment/production host auth cần quyết định đúng Phase; npm audit 12 high + 2 moderate cần triage tương thích trước release.

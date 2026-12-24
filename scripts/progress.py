@@ -45,7 +45,7 @@ def load_roadmap():
     for task, data in tasks.items():
         for dep in data["deps"].split(";"):
             dep = dep.strip()
-            if dep == "—":
+            if dep in ("—", "-"):
                 continue
             if dep not in tasks:
                 errors.append(f"{task}: unknown dependency {dep}")
@@ -85,7 +85,7 @@ def main():
     print("\nNext unblocked TODO tasks (all listed dependencies DONE):")
     ready = []
     for task, row in tasks.items():
-        deps = [dep.strip() for dep in row["deps"].split(";") if dep.strip() != "—"]
+        deps = [dep.strip() for dep in row["deps"].split(";") if dep.strip() not in ("—", "-")]
         if row["status"] == "TODO" and all(tasks[dep]["status"] == "DONE" for dep in deps):
             ready.append((task, row))
     for task, row in ready:
