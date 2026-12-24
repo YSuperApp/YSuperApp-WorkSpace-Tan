@@ -1,0 +1,37 @@
+# Phase 07 — clean merge, deployment and DEV UAT checkpoint (24/12/2026)
+
+Owner requested merge if no remaining conflict and real User–Driver verification. **Merge/deploy successful; actual assignment UAT BLOCKED by DEV Redis plus the need for an approved online test Driver.** Do not claim completed trip or full Phase07 acceptance.
+
+## 1. Merge reconciliation
+
+- GitHub PR #15: head ac6876c, base bb51c89, mergeable clean. No GitHub Actions runs/commit statuses reported; pinned source local Release 0 warnings/errors, 91/91 xUnit and 36/36 HTTP verification from previous checkpoint (see [Phase07 report](2026-12-24-PHASE-07.md)).
+- Checked Quyen e8c8e49 (common ancestor 1f29e3a): three-way merge preview, no textual conflict markers. Driver notification inserts in DispatchBookingService and DriverDispatchService preserve CustomerBookingVersion/cancel logic; Program.cs registrations and snapshot additions do not overwrite ours. This is not a test or merge of Quyen's notification migration. No review submission by Quyền yet; owner authorized clean PR merge. Quyen unchanged.
+- [PR #15 merged](https://github.com/YSuperApp/YMo-BE/pull/15) into dev at [7ce08fa](https://github.com/YSuperApp/YMo-BE/commit/7ce08fafed5cb391c1605100fb4f2ea2a2152f99); verified merge parents and exact tree equal to tested Tan ac6876c. Tan fast-forwarded to merge SHA. No new schema or Driver FE change.
+- Render YMo-BE-DevT auto-deploy [dep-dcmah73bc2fs73bppul0](https://dashboard.render.com/web/srv-dcktv0ifngtc739c1agg/deploys/dep-dcmah73bc2fs73bppul0): Live exact SHA 7ce08fa. Vercel [BFBe2SZrpFek2BfctzurmqM9HjRz](https://vercel.com/tdrake11s-projects/ymo-fe-user/BFBe2SZrpFek2BfctzurmqM9HjRz): SUCCESS exact FE dev b93131e. No production/main/Quyen app push.
+
+## 2. Live DEV observations
+
+| Check | Actual result |
+|---|---|
+| Render /health | HTTP 200 Healthy |
+| Vercel /booking | HTTP 200; deployment success exact FE SHA |
+| Guest Customer active trip and Driver dispatch without auth | HTTP 401 each |
+| Customer fare rates | HTTP 200 database source, 9 tiers, available |
+| Existing seeded Driver demo login | HTTP 200, exact seeded demo identity verified |
+| Driver current session | HTTP 204 — no online session |
+| Driver eligibility with its approved demo vehicle | HTTP 200 eligible=true, no issues, face challenge required |
+| Driver dispatch state | HTTP 503 DISPATCH_UNAVAILABLE, reproduced |
+| Render global dispatch | Dispatch__Enabled=true; Redis and Google Routes variables present; customer-specific dispatch gate absent/default false |
+| Redis diagnosis | Existing config is a Render internal endpoint; no corresponding Key Value service visible in project's DEV environment. Free Render Key Value option observed (0 USD/month, 25 MB, 50 connections, no persistence), no resource created/config modified pending explicit user choice. |
+| Google live quote/matrix and actual booking | NOT RUN. A live quote request was blocked by execution approval due to possible quota/cost; need scoped owner approval before calling provider. No live trip/assignment/payment created. |
+
+API /health validates database but not Redis. Source RedisDriverPresenceStore converts connection/timeouts to DISPATCH_UNAVAILABLE. The exact missing/invalid internal endpoint cause is not yet proven at network level, so do not claim Redis itself is deleted. Do not bypass Driver face verification or use a synthetic face/video. Existing demo account authenticated solely to verify it was the seeded test identity and read current state/eligibility; no driver session started, no location submitted, no trip received. No real account credentials, tokens, internal Redis connection or personal data saved in workspace.
+
+## 3. Remaining gates
+
+1. Owner chooses existing reachable DEV Redis or explicit creation of free Key Value (no new paid plan). Verify private connection and authenticated Driver dispatch/state returns 200 before customer gate activation. No provider/billing/key change without scope.
+2. Approved Driver test account must be signed in and have a legitimate verified active online session and fresh GPS, with no real passengers/other drivers inadvertently involved. Coordinate with Quyền or owner; confirm controlled test time and driver/vehicle class.
+3. Owner approves bounded actual Google routes/matrix calls (no additional paid plan/altered billing). Temporary DEV Customer test account and gate should be scoped during agreed UAT, restore/retire safely afterwards. Test same quote-bound request id, search/offer, accept, state, arrival/cancel and expiry; verify both clients same trip, no payment, cleanup.
+4. Update acceptance and PROGRESS only after actual controlled UAT; Phase07 remains 0/4 DONE (code and merge complete, runtime blockers). Existing 25/47 overall DONE, 6 BLOCKED (including Phase03 defer), 16 TODO.
+
+No configuration, provider, migration, payment or credentials changed during this checkpoint.
