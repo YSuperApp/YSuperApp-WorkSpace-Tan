@@ -1,6 +1,6 @@
 # Phase 07 — clean merge, deployment and DEV UAT checkpoint (24/12/2026)
 
-Owner requested merge if no remaining conflict and real User–Driver verification. **Merge/deploy successful; actual assignment UAT BLOCKED by DEV Redis plus the need for an approved online test Driver.** Do not claim completed trip or full Phase07 acceptance.
+Owner requested merge if no remaining conflict and real User–Driver verification. **Merge/deploy successful. Redis blocker resolved at follow-up §5; actual assignment UAT still BLOCKED pending approved online test Driver and bounded Google calls.** Do not claim completed trip or full Phase07 acceptance.
 
 ## 1. Merge reconciliation
 
@@ -41,3 +41,20 @@ No configuration, provider, migration, payment or credentials changed during thi
 - Owner approved free Redis only and is preparing a test Driver online. Render Free form selected ymo-redis-dev, Singapore (same region/project as YMo-BE-DevT), $0/month, 25 MB RAM, 50 connections, noeviction, persistence off. Render default project environment labeled Production contains the intended DEV backend; no production app changes.
 - Dashboard Create Key Value submissions left form unchanged; no explicit error or success shown, and refreshed project still lists four existing services, no new Key Value. **Provisioning UNCONFIRMED**; do not assume instance exists or point backend at an unverified endpoint. Owner manual completion/confirmation required.
 - No paid plan selected, external access, secret, environment variable, redeployment, or backend source changed. No further provider calls, login/session/location writes, trip/assignment/payment or UAT. Prior last-verified dispatch state503 remains. After free instance confirmed, configure internal connection only, verify deploy+authenticated state200, then arrange limited Google approval and actual test Driver session/customer gate, cleanup. Phase07 0/4 DONE; total 25/47 DONE, 6 BLOCKED, 16 TODO.
+
+
+## 5. Retry from project succeeded; Redis DEV connected and verified (24/12)
+
+- On owner request retry, opened fresh dashboard: project My project had four services, no Redis. New → Key Value from project preselected its default environment. Created ymo-redis-dev (free $0/month, Singapore, 25 MB/50 connections, noeviction, persistence Off). Render status AVAILABLE and external traffic not allowed, zero external IP ranges; internal authentication default off, private workspace network only. Free in-memory data is not durable and may be lost on restart. [Render Key Value](https://dashboard.render.com/r/red-dcmaum68bjmc73flq8vg).
+- In YMo-BE-DevT env editor verified 47 env entries before/after unchanged except Dispatch__RedisConnection, internal host matches new service, correct StackExchange.Redis format. CustomerBookings__DispatchEnabled absent/default false. Save, rebuild, deploy succeeded. No other service changed, no public access enabled or paid plan selected, no key or provider change. No internal connection or credentials recorded here.
+- Meanwhile Quyền's [PR#17](https://github.com/YSuperApp/YMo-BE/pull/17) had merged to dev [bf78df4](https://github.com/YSuperApp/YMo-BE/commit/bf78df49688526a4e9c3dfdf4cfef2714eb343ba) with notification controllers/services/dispatch insertions and additive DriverNotifications migration (28 files). Verified GitHub dev matches Render [dep-dcmavne8bjmc73flu2ng](https://dashboard.render.com/web/srv-dcktv0ifngtc739c1agg/deploys/dep-dcmavne8bjmc73flu2ng) Live. Agent did not merge PR#17 or modify Quyen/Tan; previous 91 xUnit/36 HTTP results only for tested PR#15 tree, not post-PR17 full suite.
+
+| Live check after Redis redeploy | Result |
+|---|---|
+| GET /health | 200 |
+| Guest GET /api/driver/dispatch/state | 401 |
+| Seeded demo Driver login (exact seeded identity verified) | 200 |
+| Authenticated GET /api/driver/dispatch/state | **200, enabled=true, offer absent, trip absent** |
+| GET /api/driver/sessions/current | 204 (demo offline) |
+
+Redis runtime blocker cleared: no more DISPATCH_UNAVAILABLE on verified state call. No session started, location submitted, face verification bypassed, trip, real assignment or payment created; no Google provider calls. Owner preparing legitimate online Driver, need bounded Google approval plus coordinated actual User–Driver UAT and current integrated regression. Keep customer gate false until test agreed. Phase07 0/4 DONE, 25/47 total DONE, 6 BLOCKED,16 TODO.
