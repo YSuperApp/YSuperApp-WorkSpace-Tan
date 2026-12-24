@@ -61,10 +61,10 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | TODO | Migration safe, ownership, state + version; Trip schema/DTO không có DriverSessionId; không thêm bảng nối Trip–Session (D-017/D-022) |
-| 06-002 | Create/active/detail/cancel API | BE | 06-001 | TODO | Idempotent create; quote expiry; concurrency/authorization; restore active booking |
-| 06-003 | Xác nhận booking, phương thức thanh toán/ưu đãi | FE+BE | 05-004;06-001 | TODO | Chốt payment/promo scope; UI không công bố tính năng chưa có; server validation |
-| 06-004 | Đặt xe FE và API E2E | FE+BE | 06-002;06-003;02-003 | TODO | Double-click/mất mạng/app resume; pending status; DEV evidence |
+| 06-001 | Trip/booking model và state transition | BE | 00-004;05-002;02-001 | DONE | PR#14 DEV bb51c89; additive metadata/SeatCount/version, PendingDispatch isolated, migration PG16 + real DEV. No new DriverSessionId or Trip–Session table; existing assignment relationship owned by Driver left unchanged. |
+| 06-002 | Create/active/detail/cancel API | BE | 06-001 | DONE | Owner-bound quote, per-owner transactional lock, nonce and idempotent request; get/active/cancel scoped. 36 isolated HTTP/PG checks + 11 live DEV checks PASS. |
+| 06-003 | Xác nhận booking, phương thức thanh toán/ưu đãi | FE+BE | 05-004;06-001 | DONE | D-048 DEV cash-record only; no charge, online, wallet, promo, schedule or dispatch. Server validates; explicit confirmation and pending-state UI. |
+| 06-004 | Đặt xe FE và API E2E | FE+BE | 06-002;06-003;02-003 | DONE | Core DEV scope D-043/D-048. Vercel actual authenticated quote→create→pending→cancel→logout PASS; isolated lost-response recovery single POST, concurrent identical request/cancel, active fetch PASS. 107 node, lint/typecheck, web/native exports, 6 guest layouts PASS. Signed-device resume remains deferred. [Report](../reports/2026-12-24-PHASE-06.md). |
 
 ## Phase 07 — Tìm và ghép nối tài xế
 
