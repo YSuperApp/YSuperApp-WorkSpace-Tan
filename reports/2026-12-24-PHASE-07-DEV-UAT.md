@@ -35,3 +35,9 @@ API /health validates database but not Redis. Source RedisDriverPresenceStore co
 4. Update acceptance and PROGRESS only after actual controlled UAT; Phase07 remains 0/4 DONE (code and merge complete, runtime blockers). Existing 25/47 overall DONE, 6 BLOCKED (including Phase03 defer), 16 TODO.
 
 No configuration, provider, migration, payment or credentials changed during this checkpoint.
+
+## 4. Follow-up: Redis DEV free requested (24/12)
+
+- Owner approved free Redis only and is preparing a test Driver online. Render Free form selected ymo-redis-dev, Singapore (same region/project as YMo-BE-DevT), $0/month, 25 MB RAM, 50 connections, noeviction, persistence off. Render default project environment labeled Production contains the intended DEV backend; no production app changes.
+- Dashboard Create Key Value submissions left form unchanged; no explicit error or success shown, and refreshed project still lists four existing services, no new Key Value. **Provisioning UNCONFIRMED**; do not assume instance exists or point backend at an unverified endpoint. Owner manual completion/confirmation required.
+- No paid plan selected, external access, secret, environment variable, redeployment, or backend source changed. No further provider calls, login/session/location writes, trip/assignment/payment or UAT. Prior last-verified dispatch state503 remains. After free instance confirmed, configure internal connection only, verify deploy+authenticated state200, then arrange limited Google approval and actual test Driver session/customer gate, cleanup. Phase07 0/4 DONE; total 25/47 DONE, 6 BLOCKED, 16 TODO.
