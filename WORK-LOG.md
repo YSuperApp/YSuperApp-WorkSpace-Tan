@@ -514,3 +514,10 @@ Hai request mới lúc2026-12-23T06:48:10Z từ Render: reverse client503/upstre
 ## 24/12/2026 — Đồng bộ tiến độ và bắt đầu Phase07
 - Theo yêu cầu Tân, đối chiếu lại ROADMAP 47 task, sửa bảng Phase06 từ 0/4 TODO thành 4/4 DONE (core DEV); mở 07-001 IN_PROGRESS. 25 DONE, 1 IN_PROGRESS, 2 BLOCKED hoãn D-043, 19 TODO.
 - Phạm vi Workspace + review BE/FE Driver read-only; đối chiếu HEAD và chuẩn bị hợp đồng eligibility, lock, TTL, ranking; chưa kích hoạt dispatch hoặc sửa source Driver. Không chạy runtime/test trong bước cập nhật tài liệu.
+
+
+## 24/12/2026 — 07-001: review contract, D-049 và exact seat guard
+- Owner xác nhận bỏ cấm Trip–Session, reuse liên kết hiện có nếu cần (D-049); cập nhật AGENTS, scope, architecture, booking, alignment, decision log. Không thêm schema/linkage, giữ assignment/gateway/session của Quyền.
+- BE dev/Tan bb51c89 trước sửa, Quyen e8c8e49 diverged +1/-20 (notification persistence/shared files), FE Driver main 7e72bc7, FE User dev84e107e. 20/20 static source assertions; phát hiện missing exact seat prefilter/recheck, version/Arrived/customer cancel, Driver labels 180 vs 200, ranking, activation gates. Quyen EligibleAsync block identical to dev; no Quyen or Driver FE edits.
+- BE Tan ac6dce8 → [PR#15 draft](https://github.com/YSuperApp/YMo-BE/pull/15), 5 files (+162/-2): new DispatchVehicleClass, matcher prefilter, locked eligibility recheck, 19 unit/theory cases +2 PG test methods (written, NOT RUN). 5/5 committed files read back identical. No migration/key/Billing/Render/Vercel/config/dispatch activation/assignment/payment changes. dev unchanged. Local probes dotnet/psql/redis-server command not found; no build, test, CI or DEV UAT claimed.
+- 07-001 IN_PROGRESS → BLOCKED pending .NET8/PG/Redis runner and Quyền coordination (ranking/mixed mode, activation/version/cancel/notifications). 25/47 DONE, 0 IN_PROGRESS, 3 BLOCKED (2 D-043), 19 TODO. [Report / proposed contract / acceptance matrix](reports/2026-12-24-PHASE-07-001.md). Next run guard tests, review and reconcile fresh dev/Quyen; 07-002 after gate; no auto-replay old PendingDispatch rows.

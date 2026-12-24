@@ -1,6 +1,6 @@
 # Historical review — superseded by confirmed User–Driver alignment
 
-**ARCHIVED DRAFT: do not implement its Trip–Session linkage, session aggregate ownership, or project-wide blockers.** Current authority: [confirmed alignment](06-USER-DRIVER-ALIGNMENT.md), D-022 and the user confirmation dated 2026-12-22. The body below is retained only as historical review evidence.
+**ARCHIVED DRAFT: do not implement its proposed session aggregate ownership or project-wide blockers.** D-049 (24/12/2026) now allows reuse of the existing assignment-session relationship; do not reimplement this historical proposal. Current authority: [confirmed alignment](06-USER-DRIVER-ALIGNMENT.md), D-022 ownership and D-049 linkage. The body below is retained only as historical review evidence.
 
 Date: 2026-12-22 (Asia/Ho_Chi_Minh). Status: BLOCKED pending agreement with the BE Driver owner and project owner. This is a code review and proposal, not an approved contract or an implemented API.
 

@@ -1,6 +1,6 @@
 # 06 — Thống nhất YMo User ↔ YMo Driver
 
-Ngày 22/12/2026 · Task 00-004 · **Phạm vi và nguyên tắc đã được Tân xác nhận trực tiếp trong phiên làm việc.** Chi tiết kỹ thuật Phase 07/08 vẫn cần phối hợp với Quyền; tài liệu này không khẳng định Quyền đã duyệt những chi tiết chưa chốt hoặc các API đã tồn tại.
+Ngày 22/12/2026, cập nhật D-049 ngày 24/12/2026 · Task 00-004/07-001 · **Phạm vi và nguyên tắc đã được Tân xác nhận trực tiếp trong phiên làm việc.** Chi tiết kỹ thuật Phase 07/08 vẫn cần phối hợp với Quyền; tài liệu này không khẳng định Quyền đã duyệt những chi tiết chưa chốt hoặc các API đã tồn tại.
 
 Tài liệu này thay thế các đề xuất trước về quyền sở hữu gateway/thống kê phiên. Không lấy chi tiết của Phase sau làm blocker cho nền tảng Customer/FE độc lập. Lịch sử đề xuất giữ trong DECISIONS/WORK-LOG và revision trước của tài liệu.
 
@@ -61,9 +61,9 @@ Sau gán thành công, User được xem tên, avatar, đánh giá tài xế, ph
 
 ## 7. DriverSession và thống kê — ranh giới bắt buộc
 
-- **Không lưu DriverSessionId trong Trip**, kể cả nullable, alias hoặc Trip DTO User. **Không tạo bảng/trường trung gian để liên kết Trip với DriverSession.** Không khôi phục quan hệ này qua audit/dispatch record.
+- **D-049 (24/12/2026): Tân bỏ quy tắc cấm liên kết Trip–Session, cho phép tái sử dụng liên kết hiện hữu nếu cần.** BE đã có TripAssignment.DriverSessionId, FK đúng DriverId/SessionId; giữ quan hệ hiện có, không cần thêm field/bảng trùng lặp. User DTO không cần session ID; server xác định phiên, không tin client. D-049 supersede phần cấm của D-011/D-017/D-022; không đổi ownership.
 - Toàn bộ quản lý phiên, thống kê chuyến, thời gian hoạt động và thu nhập Driver do **Quyền** phụ trách. Tân không triển khai thuật toán tổng hợp theo cửa sổ phiên, finalize/Closing callback hoặc thay DriverSession/gateway thống kê thay Quyền.
-- Trip/Dispatch chỉ đọc trạng thái Driver/phiên để kiểm tra eligibility khi nhận chuyến; tái sử dụng cơ chế online/heartbeat/lock đã được review.
+- Trip/Dispatch dùng trạng thái Driver/phiên để kiểm tra eligibility khi nhận chuyến, reuse quan hệ assignment-session và gateway hiện có theo D-049; giữ cơ chế online/heartbeat/lock.
 - Nếu offline hoặc phiên hết hiệu lực khi đang phục vụ: không gán chuyến mới, **không tự động hủy chuyến hiện tại**. Giữ nghiệp vụ Trip theo actor/state/policy; tận dụng cơ chế Driver có sẵn.
 - Trip cung cấp dữ liệu chuyến qua hợp đồng tích hợp chung nếu Driver cần. Phần dữ liệu nào, cách truy vấn và ownership interface phối hợp khi cần, không tự thiết kế nghiệp vụ thống kê phiên cho Driver.
 - Ngoại lệ về phạm vi dữ liệu: **Dispatch tự chịu trách nhiệm số chuyến Completed trong ngày để xếp ưu tiên điều phối**; đây không phải màn hình/báo cáo thống kê Driver. Không dùng doanh thu hoặc counter trong phiên thay cho dữ liệu đếm ngày của Dispatch.
@@ -80,6 +80,8 @@ Sau gán thành công, User được xem tên, avatar, đánh giá tài xế, ph
 BE: làm Tan, PR vào dev, kiểm chứng Render. FE User: làm dev, kiểm chứng Vercel; một repo Expo/React Native/TypeScript/Router cho Web/iOS/Android, cấu trúc theo trách nhiệm, tránh file monolith. Không sửa code Driver hoặc nhánh Quyen. Không cần sửa Driver để hoàn tất tài liệu hoặc nền tảng FE.
 
 ## 9. Đối chiếu source và lịch phối hợp
+
+**Checkpoint 24/12/2026:** BE dev bb51c89, Quyen e8c8e49 (notification changes), FE Driver main 7e72bc7. H3/Redis matcher, inbox, DriverDispatchService, DatabaseDriverTripGateway và TripAssignments hiện có; D-049 giải quyết khác biệt linkage. Xem [báo cáo/contract Phase07](../reports/2026-12-24-PHASE-07-001.md) và [PR #15](https://github.com/YSuperApp/YMo-BE/pull/15). Review/build/test chưa hoàn tất; không bật dispatch. Nội dung snapshot 22/12 dưới đây chỉ là lịch sử.
 
 Fetch trong phiên xác nhận BE Tan/dev cùng 1cd5714193982d2c3f56f438cbe1bf4b17086b03, Quyen lúc fetch đầu phiên ef2462638281e130d714b29901190672dd72d0e4; kiểm tra cuối phiên ref đã tới cd410e2dea7a11454f1068162d4d40eb069d8aaf (default unrated Driver rating = 5, có migration/snapshot riêng); FE User dev fce68b7e71353642382e916ebdd1144fcd05cea9. Workspace đã fast-forward tới 2229d1e9852ae0bca3c4f0ce5f4a9c8cffce9862, giữ bằng chứng runtime local từ phiên trước.
 

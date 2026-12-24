@@ -11,7 +11,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | 00-001 | Rà soát source và nhánh | Workspace | - | DONE | Snapshot repo/HEAD, convention BE, boundaries FE/Driver; docs/01-PROJECT-SCOPE.md |
 | 00-002 | Tạo bộ tài liệu, roadmap, thương hiệu | Workspace | 00-001 | DONE | Workspace chứa AGENTS, architecture, contracts DRAFT, roadmap, log/report, logo đúng YMo |
 | 00-003 | Xác minh môi trường triển khai DEV | FE+BE | 00-001 | DONE | Branch/deployed SHA verified; FE clean install/lint/typecheck/web export + 4 HTTP tests PASS; BE build PASS; Render health 200; Vercel root/deep link/assets 200, unknown route 404, browser smoke PASS. FE fce68b7; [evidence](../reports/2026-12-22-DEV-BASELINE.md). CORS issue tracked for 01-004. |
-| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | DONE | Tân xác nhận trực tiếp mapping/eligibility/ranking/ownership/data boundaries; không liên kết Trip–Session, thống kê Driver do Quyền, Dispatch daily count riêng (D-022). Source review + decision/link checks PASS; exact API/event theo Phase 07/08. [alignment](../docs/06-USER-DRIVER-ALIGNMENT.md) |
+| 00-004 | Thống nhất contract Customer–Driver và phạm vi shared files | BE + phối hợp | 00-001 | DONE | Tân xác nhận trực tiếp mapping/eligibility/ranking/ownership/data boundaries; thống kê Driver do Quyền, Dispatch daily count riêng (D-022); quy tắc cấm linkage lịch sử đã được D-049 thay thế, reuse assignment-session hiện có. Source review + decision/link checks PASS; exact API/event theo Phase 07/08. [alignment](../docs/06-USER-DRIVER-ALIGNMENT.md) |
 
 ## Phase 01 — Nền tảng FE universal
 
@@ -70,7 +70,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | IN_PROGRESS | Eligibility, location, same DriverProfiles lock, không bảng nối phiên, common interface với Driver cần phối hợp, không triển khai thống kê phiên thay Quyền (D-022); Dispatch daily count phục vụ ranking, preference/TTL/lock/ETA tolerance chốt với Driver |
+| 07-001 | Dispatch contract với Driver và gateway | BE + phối hợp | 00-004;06-001 | BLOCKED | D-049 owner cho phép reuse TripAssignment.DriverSessionId hiện có; giữ quyền sở hữu Driver của Quyền. Review source 20/20 assertions, exact SeatCount shortlist+locked recheck ở Tan ac6dce8 [PR#15 draft](https://github.com/YSuperApp/YMo-BE/pull/15), 19 unit/theory + 2 PG tests đã viết chưa chạy. Cần runner .NET8/PG/Redis và review Quyền (notification changes e8c8e49, ranking/TTL/activation/version/cancel contract) trước merge/activation. [Evidence](../reports/2026-12-24-PHASE-07-001.md). |
 | 07-002 | Dispatch orchestration/idempotent assignment | BE + phối hợp | 07-001;06-002 | TODO | Lock race, accept/reject/timeout, no double assignment; auto-accept: near-tier → completed today ASC → rating DESC → random tie; test và tích hợp Driver |
 | 07-003 | Tìm kiếm, không có tài xế, retry/đổi xe/hủy | FE | 07-002;06-004 | TODO | Searching UI, no driver timeout, retry/quote refresh, cancel; không giả thành công |
 | 07-004 | Customer ↔ Driver dispatch DEV UAT | FE+BE + phối hợp | 07-003 | TODO | Tài xế test hợp lệ, assign/timeout/cancel, hai phía thống nhất dữ liệu; bằng chứng thực |

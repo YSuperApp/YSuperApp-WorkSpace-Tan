@@ -18,7 +18,7 @@ Luồng bổ sung: denied GPS, địa chỉ không hợp lệ, quote hết hạn
 |---|---|---|
 | Searching | Đã tạo booking; tìm tài xế | Quote còn hiệu lực + phiên khách hàng; idempotency |
 | NoDriver | Hết thời gian tìm / không có tài xế | Chính sách retry / chọn lại xe |
-| DriverAssigned | Có tài xế hợp lệ, đang đến | Điều phối transaction; không có DriverSessionId trong Trip; không tạo liên kết Trip–Session; kiểm tra phiên online qua DriverId |
+| DriverAssigned | Có tài xế hợp lệ, đang đến | Điều phối transaction; D-049 cho phép reuse TripAssignment.DriverSessionId hiện có; kiểm tra đúng Driver/phiên active và online ở server |
 | DriverArrived | Tài xế đã đến | Driver được gán xác nhận theo quyền |
 | InProgress | Đã bắt đầu chuyến | Từ trạng thái hợp lệ, không do khách tự chuyển |
 | Completed | Kết thúc chuyến | Server chốt dữ liệu chuyến/giá phải trả |
@@ -47,8 +47,8 @@ Nguồn hiện hành: [thống nhất User–Driver](06-USER-DRIVER-ALIGNMENT.md
 
 - Tân sở hữu lõi Trip/Dispatch; Quyền sở hữu Driver/Vehicle/session/auth/online-offline/statistics/income và endpoint Driver. Endpoint Driver về Trip gọi chung Trip Service; shared files phải phối hợp trước khi sửa.
 - Car4 = Car, SeatCount 4; Car7 = Car, SeatCount 7; Motorcycle giữ dữ liệu Driver, không tự đặt thêm ràng buộc =2 cho phân nhóm User. Không trừ số chỗ/đổi enum.
-- **Trip/Trip DTO không có DriverSessionId; không tạo bảng/trường nối Trip–Session.** Trip/Dispatch chỉ dùng trạng thái Driver/phiên để kiểm tra eligibility; offline/expired không nhận mới và không tự hủy chuyến đang phục vụ.
-- Không triển khai aggregate phiên, thống kê thời gian/thu nhập, Closing/finalize/callback thay Quyền. Nếu Driver cần dữ liệu Trip, cung cấp qua interface chung được phối hợp đúng Phase. IDriverTripGateway/comment hiện hành còn giả định session linkage; đây là điểm phối hợp Phase 07, không phải lệnh thêm schema hoặc tự sửa Driver.
+- **D-049: bỏ cấm liên kết Trip–Session, reuse TripAssignment.DriverSessionId hiện có khi cần.** Không cần nhân đôi quan hệ, User DTO không expose session ID; Trip/Dispatch kiểm tra eligibility server-side; offline/expired không nhận mới và không tự hủy chuyến đang phục vụ.
+- Không triển khai aggregate phiên, thống kê thời gian/thu nhập, Closing/finalize/callback thay Quyền. Nếu Driver cần dữ liệu Trip, cung cấp qua interface chung được phối hợp đúng Phase. IDriverTripGateway/DatabaseDriverTripGateway hiện dùng assignment-session; giữ để phối hợp Phase 07, không tự thay implementation phiên của Quyền.
 - Auto-accept: eligibility hợp lệ trước, gần pickup/ETA trước, ít Completed trong ngày hơn, rating cao hơn, random khi tương đương; ngưỡng nhóm ETA có thể cấu hình. **Dispatch sở hữu daily Completed count cho ranking**, không dùng doanh thu MVP hoặc giả count=0 khi unavailable. Chi tiết metric/tolerance/fallback, preference, transaction/lock/constraint/TTL/retry chốt Phase 07.
 - Đề xuất SignalR offer + REST manual accept/reject; Backend có quyền tự gán khi auto-accept bật và đủ điều kiện. API/event cụ thể phối hợp Quyền, không xây trùng.
 - User xem driver/vehicle/plate/location/ETA sau gán, Driver xem customer/pickup/dropoff/route/fare cần thiết theo giai đoạn/quyền. Exact DTO chốt lúc triển khai.
