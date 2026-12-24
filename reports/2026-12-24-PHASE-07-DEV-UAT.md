@@ -1,6 +1,6 @@
 # Phase 07 — clean merge, deployment and DEV UAT checkpoint (24/12/2026)
 
-Owner requested merge if no remaining conflict and real User–Driver verification. **Merge/deploy successful. Redis blocker resolved at follow-up §5; actual assignment UAT still BLOCKED pending approved online test Driver and bounded Google calls.** Do not claim completed trip or full Phase07 acceptance.
+Owner requested merge if no remaining conflict and real User–Driver verification. **Merge/deploy successful. Redis blocker resolved at follow-up §5; actual assignment UAT still BLOCKED pending coordinated isolated test assignment (§6 verifies Driver Active and approved quote).** Do not claim completed trip or full Phase07 acceptance.
 
 ## 1. Merge reconciliation
 
@@ -58,3 +58,10 @@ No configuration, provider, migration, payment or credentials changed during thi
 | GET /api/driver/sessions/current | 204 (demo offline) |
 
 Redis runtime blocker cleared: no more DISPATCH_UNAVAILABLE on verified state call. No session started, location submitted, face verification bypassed, trip, real assignment or payment created; no Google provider calls. Owner preparing legitimate online Driver, need bounded Google approval plus coordinated actual User–Driver UAT and current integrated regression. Keep customer gate false until test agreed. Phase07 0/4 DONE, 25/47 total DONE, 6 BLOCKED,16 TODO.
+
+## 6. Owner Google approval, current integrated regression and live Driver readiness (24/12)
+
+- Owner confirmed the seeded demo Driver, approved scoped Google Routes DEV calls and provided a public landmark for controlled UAT. Exact GitHub dev bf78df49688526a4e9c3dfdf4cfef2714eb343ba (tree a27539a732f88eecb2d30871ce832cd921a239a2) fetched into detached isolated worktree; no modifications to Tan/Quyen/main or application code. Fresh loopback PostgreSQL 17 and Redis 8, NuGet restore, Release build **0 warnings/errors**, **103/103 xUnit (0 skipped)** including new PR#17 notification tests and Phase07 dispatch, **36/36 Customer booking HTTP** synthetic JWT/route. All local databases isolated; no actual DB data in fixtures.
+- Authenticated seeded Demo login200, exact seeded identity. First current session200 IsOnline=false, Status=4 Closing, no EndedAt, WAITING_FOR_AUTHORITATIVE_TRIP_SUMMARY; dispatch state200 enabled=true, no offer/trip. Actual Render heartbeat timeout90/monitor sweep15; no explicit DriverTrips__Provider env row, source default Database. Filtered logs did not establish root cause. On recheck current session200 **IsOnline=true, Status=1 Active, no EndedAt or pending reason**. No session start/stop, face, heartbeat or GPS mutation by agent; login updates normal demo login metadata.
+- One owner-approved actual guest quote POST, public Tôn Đức Thắng University → Crescent Mall, TWO_WHEELER, HTTP200, route 2,872m / 530s / encoded polyline, authoritative database fare 17,232 VND. Guest preview only; no quote token/credentials recorded, no actual pickup matrix/booking/assignment, no change to key or billing.
+- CustomerBookings__DispatchEnabled still absent/default false. Need confirmation isolated intended demo Driver (no unrelated candidate), temporary controlled account/gate and actual two-client offer/accept/cancel evidence. A backend redeploy can restart volatile heartbeat tracking; verify driver online/GPS again after deploy, no bypass. Phase07 0/4 DONE; total25/47 DONE,6 BLOCKED,16 TODO. Do not claim active session guarantees fresh GPS/assignment.
