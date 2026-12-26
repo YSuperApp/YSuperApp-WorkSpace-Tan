@@ -80,17 +80,17 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
 | 08-001 | Trip event/SignalR hub & authorization | BE | 07-002 | DONE | Customer/group scoped, sequence/version, auth/ownership, no data leak |
-| 08-002 | Driver trip status/location wiring | FE+BE + phối hợp | 08-001;07-004 | IN_PROGRESS | Arrived/start/complete do actor hợp lệ; driver position và state theo contract |
-| 08-003 | Tracking UI và app resume/reconnect | FE | 08-001;08-002 | IN_PROGRESS | REST snapshot + SignalR, duplicate/out-of-order, mất mạng, không mất active trip |
-| 08-004 | Realtime DEV UAT & regression | FE+BE | 08-003 | BLOCKED | Cả customer/driver đúng state, unauthorized isolation, reconnect, tracking smoke |
+| 08-002 | Driver trip status/location wiring | FE+BE + phối hợp | 08-001;07-004 | DONE | Arrived/start/complete do actor hợp lệ; driver position và state theo contract; core DEV owner confirmed D-056, map/device/ca biên defer Phase11 |
+| 08-003 | Tracking UI và app resume/reconnect | FE | 08-001;08-002 | DONE | REST snapshot + SignalR, duplicate/out-of-order, mất mạng, không mất active trip; core DEV owner confirmed D-056, map/device/ca biên defer Phase11 |
+| 08-004 | Realtime DEV UAT & regression | FE+BE | 08-003 | DONE | Cả customer/driver đúng state, unauthorized isolation, reconnect, tracking smoke; core DEV owner confirmed D-056, map/device/ca biên defer Phase11 |
 
 ## Phase 09 — Hoàn thành, thanh toán và đánh giá
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 09-001 | Chốt payment provider/policy | FE+BE | 06-003 | TODO | Phương thức MVP, giá cuối, payment/refund/cancel rules; quyết định owner, credentials DEV nếu cần |
-| 09-002 | Payment service/status/idempotency | BE | 09-001;08-002 | TODO | Provider verification theo phương thức; retry/duplicate/fail; payment state độc lập trip |
-| 09-003 | Payment UI/receipt/recovery | FE | 09-002;08-003 | TODO | Success/pending/failed/retry được xác thực, hiển thị hóa đơn đúng, restore |
+| 09-001 | Chốt payment provider/policy | FE+BE | 06-003 | DONE | Phương thức MVP, giá cuối, payment/refund/cancel rules; quyết định owner, credentials DEV nếu cần |
+| 09-002 | Payment service/status/idempotency | BE | 09-001;08-002 | DONE | Provider verification theo phương thức; retry/duplicate/fail; payment state độc lập trip; core cash-only D-057, 37 xUnit, Render Live PR#26 |
+| 09-003 | Payment UI/receipt/recovery | FE | 09-002;08-003 | IN_PROGRESS | Success/pending/failed/retry được xác thực, hiển thị hóa đơn đúng, restore |
 | 09-004 | Rating API/UI và DEV verification | FE+BE | 09-003 | TODO | Owner + completed/unique rating, receipt, payment/rating regression; test thật |
 
 ## Phase 10 — Lịch sử, hồ sơ, hỗ trợ
