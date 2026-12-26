@@ -1,0 +1,173 @@
+{
+  "time": "2026-12-26T08:49:29.912Z",
+  "checks": [
+    {
+      "name": "DEV health",
+      "result": "PASS"
+    },
+    {
+      "name": "guest GET rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "guest POST rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "real DEV login/identity via FE session store",
+      "result": "PASS"
+    },
+    {
+      "name": "list before submit",
+      "result": "PASS"
+    },
+    {
+      "name": "persist synthetic support feedback",
+      "result": "PASS"
+    },
+    {
+      "name": "same request id returns identical receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "changed payload returns 409",
+      "result": "PASS"
+    },
+    {
+      "name": "single receipt visible after retry",
+      "result": "PASS"
+    },
+    {
+      "name": "server logout",
+      "result": "PASS"
+    },
+    {
+      "name": "fresh login recovers persisted receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "support 200 no-store and FE origin CORS",
+      "result": "PASS"
+    },
+    {
+      "name": "final test session revoked",
+      "result": "PASS"
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/support",
+      "status": 401,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/support",
+      "status": 401,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/identity",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/support",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/support",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/support",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/support",
+      "status": 409,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/support",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session/logout",
+      "status": 204,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/identity",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/support",
+      "status": 200,
+      "noStore": true,
+      "cors": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session/logout",
+      "status": 204,
+      "noStore": true,
+      "cors": true
+    }
+  ],
+  "syntheticReceiptStored": true,
+  "backendCommit": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+  "renderDeploy": "dep-dcnnu0drj0kc739sfe30",
+  "frontendCommit": "07ce5ef5ace88554f8153f70b05f1290fc7c8962",
+  "frontendTransport": "actual FE session-store/support-client, Node; no mocks",
+  "syntheticRowsExpected": 1,
+  "flagsRemoved": true,
+  "publicFrontendAccountStatus": 200,
+  "publicFrontendHistoryStatus": 200
+}
