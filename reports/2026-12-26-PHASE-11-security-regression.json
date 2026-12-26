@@ -106,5 +106,22 @@
     ],
     "guestAccountBrowserVisible": true,
     "privateDashboardAccess": "login-required"
+  },
+  "concurrentBackendDevUpdate": {
+    "previousLiveCommit": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+    "renderDashboardLiveAtInspection": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+    "newGithubDevCommit": "3cec69bf10b8998f5a7d7dcce0cede1e3896840c",
+    "newTestedTree": "f30cceef5f42301712dfbb95a9bfe1271b5cee3b",
+    "source": "Quyen PR #32, read-only",
+    "changedFiles": 37,
+    "isolatedTests": {
+      "pass": 282,
+      "fail": 0,
+      "skipped": 0,
+      "durationSeconds": 53
+    },
+    "manualDeploy": false,
+    "adminMigrationAppliedOnDEVByAgent": false,
+    "newCommitLiveVerified": false
   }
 }
