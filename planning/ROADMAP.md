@@ -91,7 +91,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | 09-001 | Chốt payment provider/policy | FE+BE | 06-003 | DONE | Phương thức MVP, giá cuối, payment/refund/cancel rules; quyết định owner, credentials DEV nếu cần |
 | 09-002 | Payment service/status/idempotency | BE | 09-001;08-002 | DONE | Provider verification theo phương thức; retry/duplicate/fail; payment state độc lập trip; core cash-only D-057, 37 xUnit, Render Live PR#26 |
 | 09-003 | Payment UI/receipt/recovery | FE | 09-002;08-003 | IN_PROGRESS | Success/pending/failed/retry được xác thực, hiển thị hóa đơn đúng, restore |
-| 09-004 | Rating API/UI và DEV verification | FE+BE | 09-003 | TODO | Owner + completed/unique rating, receipt, payment/rating regression; test thật |
+| 09-004 | Rating API/UI và DEV verification | FE+BE | 09-003 | IN_PROGRESS | Owner + completed/unique rating, receipt, payment/rating regression; test thật |
 
 ## Phase 10 — Lịch sử, hồ sơ, hỗ trợ
 
