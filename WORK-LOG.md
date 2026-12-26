@@ -559,3 +559,10 @@ Hai request mới lúc2026-12-23T06:48:10Z từ Render: reverse client503/upstre
 ## 24/12/2026 — Dual DEV topology confirmed by owner
 - Owner confirms common PostgreSQL, distinct Redis, actual Driver phone uses Quyen Render; public probes BOTH BE /health200 + customer rates200 + guest dispatch401. GitHub dev bf78df4 and Quyen a2bba04d identical tree a27539a7; Quyen actual deploy SHA/Redis/presence not verified. No new Google or authenticated Driver request to other BE, no change of service.
 - D-053 topology confirmed; await choice single integration backend and approved isolation/pause of other BE DB monitor. Do not proceed with real cross-service dispatch or expose Redis to internet. Phase07 0/4 acceptance, 25/47 overall.
+
+
+## 26/12/2026 — Phase07 core DEV: owner UAT confirmed
+- Tân xác nhận nhóm đã test xong Phase07, tài xế nhận chuyến và User nhận thông tin tài xế. D-054 nghiệm thu core; 07-001–004 DONE, 29/47 DONE, 0 IN_PROGRESS, 2 BLOCKED (Phase03 deferred D-043), 16 TODO.
+- Fetch read-only: BE dev 3b683a6c3e3f3cc31d7756d2ed17d42cc2e78788; FE User dev 6b17fbb0292d1874a302d026fb7e2a6c34b80592; workspace base 1422416. Reviewed DriverDispatchService and active-trip-card: assignment/session written at AcceptAsync only, auto calls same accept path, User displays assigned driver/vehicle; no app source changed.
+- Previous exact snapshot test evidence retained; no live test, provider request, assignment, config or DB write by agent in this checkpoint. Exact UAT commit, separate negative-case/auto acceptance traces and runtime topology not supplied, no claim production readiness. PR#18/#19 already Live in 24/12 check, independent of newer HEAD. D-053 architecture risk remains non-blocking Phase08/11.
+- ROADMAP/PROGRESS/DECISIONS and [owner UAT report](reports/2026-12-26-PHASE-07-OWNER-UAT.md) updated; next 08-001 (Trip events / SignalR / authorization).
