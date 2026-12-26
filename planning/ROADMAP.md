@@ -99,7 +99,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 |---|---|---|---|---|---|
 | 10-001 | History/detail/rebook contract và UI | FE+BE | 09-004 | DONE | Core criteria PASS: 277 xUnit, 131 Node, 4 browser fixtures, exact DEV SHA; auth live history/rebook bổ sung Phase11. [Report](../reports/2026-12-26-PHASE-10-HISTORY.md) |
 | 10-002 | Customer profile/settings và quyền riêng tư | FE+BE | 02-003;10-001 | DONE | Core: migration owner approved ready, 280 xUnit, 137 Node, profile 3 + regression 7 browser fixtures, exact DEV SHA + guest auth smoke; auth live profile UAT Phase11. [Report](../reports/2026-12-26-PHASE-10-PROFILE.md) |
-| 10-003 | Hỗ trợ/hủy chuyến/feedback và regression | FE+BE | 10-001;10-002 | TODO | Support paths, cancellation details/policy, report bug, privacy UI; DEV tests |
+| 10-003 | Hỗ trợ/hủy chuyến/feedback và regression | FE+BE | 10-001;10-002 | IN_PROGRESS | D-062: additive CustomerSupportRequests, owner-scoped receipt/list, idempotent submission, trip ownership, authoritative cancel actor/time, privacy/help UI. 282 xUnit +141 Node, lint/typecheck, all exports, 12 browser fixtures PASS. BE dev 06396ef (PR#30 merge commit verified; PR metadata inconsistent), FE dev 07ce5ef. Pending Render sign-in/DEV flags, migration-ready, Vercel SUCCESS and actual authenticated DEV support write/read. [Report](../reports/2026-12-26-PHASE-10-SUPPORT.md) |
 
 ## Phase 11 — UAT, mobile builds và tích hợp
 
