@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-26",
+  "backendCommit": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+  "frontendCommit": "5f57a92cfea12bd5cc6afa8e23e36167678be9e4",
+  "testedTree": "e5792d28b30cc4a07cddf81cc91df3170202ab8b",
+  "npmAuditBefore": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 0,
+    "critical": 0,
+    "total": 3
+  },
+  "npmAuditAfter": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "nugetReportedVulnerableEntries": 0,
+  "expo": {
+    "version": "58.1.5",
+    "dependencyCheckExit": 0,
+    "bundledVersionMismatches": 0,
+    "doctorPass": 20,
+    "doctorTotal": 20,
+    "scopedOverride": "@expo/fingerprint > minimatch 11.0.21",
+    "overrideCrossesUpstreamMajorRange": true
+  },
+  "fingerprint": {
+    "beforeSources": 39,
+    "overrideOnlySources": 39,
+    "overrideOnlySameHash": true,
+    "finalPatchSources": 39,
+    "finalPatchHashChanged": true
+  },
+  "tests": {
+    "backend": {
+      "pass": 282,
+      "fail": 0
+    },
+    "frontend": {
+      "pass": 141,
+      "fail": 0
+    },
+    "browserFixtures": {
+      "rating": 3,
+      "history": 4,
+      "profile": 3,
+      "support": 2
+    },
+    "liveGuest": {
+      "pass": 10,
+      "fail": 0
+    }
+  },
+  "exports": {
+    "web": "PASS",
+    "android": "PASS",
+    "ios": "PASS",
+    "signedBinary": false
+  },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "notes": "Local synthetic fixture browser checks and real DEV guest boundary; actual paired paid trip/rating and authenticated Web UI, signed mobile build remain incomplete.",
+  "deployment": {
+    "provider": "Vercel",
+    "gitStatus": "success",
+    "deploymentUrl": "https://vercel.com/tdrake11s-projects/ymo-fe-user/9UbXMztUpgLMU1gJjRwnYCXZYpfM",
+    "publicAlias": "https://ymo-fe-user.vercel.app",
+    "publicSmoke": [
+      {
+        "path": "/",
+        "http": 200,
+        "contentBytes": 52597,
+        "ymoTitle": true,
+        "javascriptBundle": true,
+        "exit": 0
+      },
+      {
+        "path": "/booking",
+        "http": 200,
+        "contentBytes": 37268,
+        "ymoTitle": true,
+        "javascriptBundle": true,
+        "exit": 0
+      },
+      {
+        "path": "/history",
+        "http": 200,
+        "contentBytes": 34539,
+        "ymoTitle": true,
+        "javascriptBundle": true,
+        "exit": 0
+      },
+      {
+        "path": "/account",
+        "http": 200,
+        "contentBytes": 39736,
+        "ymoTitle": true,
+        "javascriptBundle": true,
+        "exit": 0
+      }
+    ],
+    "guestAccountBrowserVisible": true,
+    "privateDashboardAccess": "login-required"
+  }
+}

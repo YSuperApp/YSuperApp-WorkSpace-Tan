@@ -1,0 +1,87 @@
+{
+  "time": "2026-12-26T09:00:06.028Z",
+  "checks": [
+    {
+      "name": "health",
+      "status": 200,
+      "expected": 200,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest history",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest profile",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest support",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest active",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest trip detail",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest latest receipt",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "guest rating invalid random trip",
+      "status": 401,
+      "expected": 401,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    },
+    {
+      "name": "untrusted origin preflight",
+      "status": 403,
+      "expected": 403,
+      "noStore": true,
+      "cors": false,
+      "result": "PASS"
+    },
+    {
+      "name": "trusted FE preflight",
+      "status": 204,
+      "expected": 204,
+      "noStore": true,
+      "cors": true,
+      "result": "PASS"
+    }
+  ],
+  "beCommit": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+  "feCommit": "07ce5ef5ace88554f8153f70b05f1290fc7c8962"
+}

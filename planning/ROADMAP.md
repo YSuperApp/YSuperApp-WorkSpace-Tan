@@ -90,8 +90,8 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 |---|---|---|---|---|---|
 | 09-001 | Chốt payment provider/policy | FE+BE | 06-003 | DONE | Phương thức MVP, giá cuối, payment/refund/cancel rules; quyết định owner, credentials DEV nếu cần |
 | 09-002 | Payment service/status/idempotency | BE | 09-001;08-002 | DONE | Provider verification theo phương thức; retry/duplicate/fail; payment state độc lập trip; core cash-only D-057, 37 xUnit, Render Live PR#26 |
-| 09-003 | Payment UI/receipt/recovery | FE | 09-002;08-003 | IN_PROGRESS | Success/pending/failed/retry được xác thực, hiển thị hóa đơn đúng, restore |
-| 09-004 | Rating API/UI và DEV verification | FE+BE | 09-003 | IN_PROGRESS | Owner + completed/unique rating, receipt, payment/rating regression; test thật |
+| 09-003 | Payment UI/receipt/recovery | FE | 09-002;08-003 | BLOCKED | Implemented, isolated cash receipt/recovery tests PASS; real DEV authenticated latest/detail/history match, 4 Completed but 0 Paid, legacy latest Pending. Need controlled paired new cash-completed test with owner/Quyen, confirm server fare/PaidAt/recovery; no backfill. [UAT runbook](../reports/2026-12-26-PHASE-11-UAT-PREPARATION.md) |
+| 09-004 | Rating API/UI và DEV verification | FE+BE | 09-003 | BLOCKED | Implemented/DEV migration ready, 282 xUnit regression + rating UI normal/retry/unpaid fixture PASS; actual unpaid receipt canRate=false. Await qualifying Paid completed synthetic trip and test-driver aggregate verification by owner/Quyen; no real rating writes. [UAT runbook](../reports/2026-12-26-PHASE-11-UAT-PREPARATION.md) |
 
 ## Phase 10 — Lịch sử, hồ sơ, hỗ trợ
 
@@ -105,7 +105,7 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | TODO | Happy/negative flows, ownership/authorization, duplicate/concurrency, authenticated DEV profile/history/detail/rebook UAT, Vercel/Render SHA; inherited Expo plist/minimatch audit remediation before production/native release, review29/12/2026 (report02-003) |
+| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | IN_PROGRESS | Independent prep: DEV guest/CORS10/10, authenticated history/receipt read PASS, 282 BE+141 FE+12 fixture cases, SDK58 patch/audit0/doctor20/20 D-064, FE dev 5f57a92 Vercel SUCCESS and public HTTP 4/4. Full paired paid/rating and authenticated browser/profile/rebook/negative ownership UAT still blocked on 09-004/test account coordination. [Report](../reports/2026-12-26-PHASE-11-UAT-PREPARATION.md) |
 | 11-002 | Android EAS development/preview build & real device | FE | 11-001;01-003 | TODO | Build ID, Android permission/map/notification nếu scope, app resume, smoke & issues |
 | 11-003 | iOS EAS development/TestFlight & real device | FE | 11-001;01-003 | TODO | Build ID, iOS permissions, tracking, release checks, smoke & issues |
 | 11-004 | Kiểm chứng integration SuperApp + auth production | FE+BE + phối hợp | 02-004;11-001 | TODO | Host contract thật, session exchange, revoke; standalone auth nếu phát hành riêng; BLOCKED khi host/account thiếu |

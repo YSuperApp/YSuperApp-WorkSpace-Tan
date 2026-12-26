@@ -1,0 +1,107 @@
+{
+  "time": "2026-12-26T08:57:12.521Z",
+  "results": {
+    "health": 200,
+    "login": "active",
+    "active": null,
+    "latest": {
+      "exists": true,
+      "status": "completed",
+      "paymentStatus": "pending",
+      "receiptPresent": true,
+      "paidAtPresent": false,
+      "driverPresent": true,
+      "ratingPresent": false,
+      "canRate": false
+    },
+    "history": {
+      "itemCount": 14,
+      "completed": 4,
+      "paidCompleted": 0,
+      "cancelled": 5,
+      "unmatched": 5,
+      "nextPage": false
+    },
+    "latestDetail": {
+      "matchesId": true,
+      "amountMatches": true,
+      "status": "completed",
+      "paymentStatus": "pending",
+      "receiptPresent": true,
+      "canonicalReceipt": true
+    },
+    "historyDetail": {
+      "sameAmount": true,
+      "hasReceipt": true,
+      "rebookAvailable": true
+    },
+    "logout": true
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/identity",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/trips/active",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/trips/latest-completed",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/trips/history",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/trips/{trip-id}",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/trips/history/{trip-id}",
+      "status": 200,
+      "cors": true,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/dev-session/logout",
+      "status": 204,
+      "cors": true,
+      "noStore": true
+    }
+  ],
+  "beCommit": "f27e2202dc93d4589026a8594e795a0dcc8e81e8",
+  "feCommit": "07ce5ef5ace88554f8153f70b05f1290fc7c8962"
+}
