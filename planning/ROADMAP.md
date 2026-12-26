@@ -79,10 +79,10 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 08-001 | Trip event/SignalR hub & authorization | BE | 07-002 | TODO | Customer/group scoped, sequence/version, auth/ownership, no data leak |
-| 08-002 | Driver trip status/location wiring | FE+BE + phối hợp | 08-001;07-004 | TODO | Arrived/start/complete do actor hợp lệ; driver position và state theo contract |
-| 08-003 | Tracking UI và app resume/reconnect | FE | 08-001;08-002 | TODO | REST snapshot + SignalR, duplicate/out-of-order, mất mạng, không mất active trip |
-| 08-004 | Realtime DEV UAT & regression | FE+BE | 08-003 | TODO | Cả customer/driver đúng state, unauthorized isolation, reconnect, tracking smoke |
+| 08-001 | Trip event/SignalR hub & authorization | BE | 07-002 | DONE | Customer/group scoped, sequence/version, auth/ownership, no data leak |
+| 08-002 | Driver trip status/location wiring | FE+BE + phối hợp | 08-001;07-004 | IN_PROGRESS | Arrived/start/complete do actor hợp lệ; driver position và state theo contract |
+| 08-003 | Tracking UI và app resume/reconnect | FE | 08-001;08-002 | IN_PROGRESS | REST snapshot + SignalR, duplicate/out-of-order, mất mạng, không mất active trip |
+| 08-004 | Realtime DEV UAT & regression | FE+BE | 08-003 | BLOCKED | Cả customer/driver đúng state, unauthorized isolation, reconnect, tracking smoke |
 
 ## Phase 09 — Hoàn thành, thanh toán và đánh giá
 
