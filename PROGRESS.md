@@ -1,6 +1,8 @@
 # YMo User — Tiến độ dự án
 
-Cập nhật 26/12/2026 (Asia/Ho_Chi_Minh). **35/47 DONE (74,5%); 2 IN_PROGRESS (09-003/004); 2 BLOCKED (hoãn D-043); 8 TODO.** Số lượng task, không phải khối lượng/thời gian.
+Cập nhật 26/12/2026 (Asia/Ho_Chi_Minh). **36/47 DONE (76,6%); 2 IN_PROGRESS (09-003/004); 2 BLOCKED (hoãn D-043); 7 TODO.** Số lượng task, không phải khối lượng/thời gian.
+
+**Checkpoint Phase10-001 (26/12, hiện hành):** tiếp tục theo yêu cầu owner trong khi 09-003/004 chờ paired UAT. History/detail/rebook DONE theo tiêu chí core DEV: list terminal quote-bound owner issuer+subject, stable cursor limit1–50, detail biên nhận/rating, rebook exact stops + loại xe rồi bắt buộc quote mới/xác nhận, không tự đặt; draft riêng chỉ in-memory phiên, xóa khi logout/đổi phiên. BE Tan `3cbe087` → PR#28 dev `0b4e4bd`, Render Live `dep-dcnmtce1egvs73al515g`, /health200 + guest history/detail401; 277/277 xUnit PostgreSQL/Redis cô lập. FE dev `36dd204`, Vercel SUCCESS exact SHA; public /history HTTP200, new guest markup verified; 131/131 Node, lint/typecheck, Web/Android/iOS exports, 4 history browser fixtures +3 rating regressions PASS (synthetic). Lần export local đầu resolve sai worktree do symlink; bỏ kết quả đó, copy dependencies riêng và rerun đúng source, SSR guest /history test chứng minh. Không migration/schema, không sửa Driver/Quyen, không gọi provider thật hay tạo chuyến/đánh giá thật. Live authenticated history/rebook trên test account + signed-device UAT còn kiểm chứng Phase11; 09-003/004 vẫn IN_PROGRESS. Next 10-002. [Report](reports/2026-12-26-PHASE-10-HISTORY.md).
 
 **Checkpoint Phase09 rating (26/12, hiện hành):** Owner xác nhận thống nhất với Quyền, cho phép migration DEV (D-059). 09-003/004 IN_PROGRESS, implementation + isolated regression + deployment PASS; paired User–Driver UAT thực thu/biên nhận/đánh giá vẫn cần. BE Tan `1b1a2d0` → PR#27 dev `41671f8`, Render Live `dep-dcnmmslckfvc73edv97g`; thêm đúng hai cờ `CustomerRatings__MigrateDev=true` và `CustomerRatings__Enabled=true`; log runtime “Customer rating DEV migration: ready”; /health HTTP200, guest rating HTTP401. Migration `20261226031711_CustomerTripRatings` chỉ thêm bảng/index/constraints; owner-only, completed + cash Paid/PaidAt, một review/chuyến, atomic aggregate, exact retry idempotent và conflict khi khác nội dung. FE dev `95ce2e1` Vercel SUCCESS exact SHA, /booking HTTP200; card 1–5 sao/comment 500, receipt recovery. 275/275 xUnit PostgreSQL/Redis cô lập, 124/124 Node, lint/typecheck, Web/Android/iOS export và 3 browser fixtures PASS. Không tạo/chấm chuyến thật, không sửa Driver session/wallet/commission, không triển khai production. [Report](reports/2026-12-26-PHASE-09-RATINGS.md).
 
@@ -50,7 +52,7 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 | 07 | Tìm và ghép nối tài xế | 4/4 | DONE (core DEV; owner UAT 26/12, D-054) |
 | 08 | Theo dõi chuyến và realtime | 4/4 | DONE (core DEV, owner UAT D-056) |
 | 09 | Hoàn thành, thanh toán và đánh giá | 2/4 | IN_PROGRESS (09-003/004 đã triển khai DEV; chờ paired UAT) |
-| 10 | Lịch sử, hồ sơ, hỗ trợ | 0/3 | TODO |
+| 10 | Lịch sử, hồ sơ, hỗ trợ | 1/3 | IN_PROGRESS (10-001 DONE core; tiếp 10-002) |
 | 11 | UAT, mobile builds và tích hợp | 0/5 | TODO |
 
 ## Quyết định và bằng chứng (các checkpoint bên dưới là lịch sử)
@@ -71,7 +73,8 @@ Hiện tại **Google Maps đã lên Vercel DEV /booking** bằng Share/Embed ch
 - 01-004 đã gỡ blocker: Render key5 exact FE origin, keys1–4 giữ nguyên; CORS/preflight/auth/negative-origin PASS. Vercel EXPO_PUBLIC_API_BASE_URL đã lưu, environment tracks dev dù mang nhãn Production; MFA hoàn tất trực tiếp, redeploy HLh3fd8w2YwuJ4YDkpdc38uCx8pA Ready đúng da49b7c và smoke PASS.
 - 07: DONE core DEV theo D-054. Nhóm đã nghiệm thu nhận chuyến và hiển thị thông tin tài xế phía User. PR#18 bỏ heartbeat expiry; PR#19 bỏ gate dispatch riêng của Customer booking (vẫn kiểm tra global Dispatch.Enabled); lịch sử PendingDispatch không tự replay. Hai backend/Redis, exact UAT SHA, ca biên live chưa được đối chiếu độc lập; theo dõi Phase08/11, không chặn bước kế.
 - 08: DONE core theo D-056, owner xác nhận mọi trạng thái ổn định. D-043/D-053 và ca biên GPS, reconnect, isolation/device thực còn theo dõi Phase11. Không chặn Phase09.
-- 09 (tiếp theo): 09-001/002 DONE cash-only MVP; 09-003/004 đã triển khai DEV; owner duyệt migration và aggregate với Quyền (D-059), cần paired UAT biên nhận, đánh giá 1 lần và khôi phục sau mở lại app. Online, provider credentials, hoàn tiền online/ưu đãi defer; giữ nguyên Driver wallet/commission của Quyền.
+- 09: 09-001/002 DONE cash-only MVP; 09-003/004 đã triển khai DEV; owner duyệt migration và aggregate với Quyền (D-059), cần paired UAT biên nhận, đánh giá 1 lần và khôi phục sau mở lại app. Online, provider credentials, hoàn tiền online/ưu đãi defer; giữ nguyên Driver wallet/commission của Quyền.
+- 10: 10-001 DONE core; live authenticated account history/rebook regression tại Phase11. Tiếp 10-002 hồ sơ/settings/quyền riêng tư và 10-003 hỗ trợ.
 - D-013/Phase 11: identifiers/account/signing/device access và native builds thực tế; không chặn nền tảng UI.
 - Provider/fare/payment/production host auth cần quyết định đúng Phase; npm audit 12 high + 2 moderate cần triage tương thích trước release.
 
