@@ -98,14 +98,14 @@ Trạng thái: TODO = chưa bắt đầu; IN_PROGRESS = đang thực hiện; BLO
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
 | 10-001 | History/detail/rebook contract và UI | FE+BE | 09-004 | DONE | Core criteria PASS: 277 xUnit, 131 Node, 4 browser fixtures, exact DEV SHA; auth live history/rebook bổ sung Phase11. [Report](../reports/2026-12-26-PHASE-10-HISTORY.md) |
-| 10-002 | Customer profile/settings và quyền riêng tư | FE+BE | 02-003;10-001 | TODO | Minimum data, read/update theo scope, permission, logout; không thêm password UI |
+| 10-002 | Customer profile/settings và quyền riêng tư | FE+BE | 02-003;10-001 | DONE | Core: migration owner approved ready, 280 xUnit, 137 Node, profile 3 + regression 7 browser fixtures, exact DEV SHA + guest auth smoke; auth live profile UAT Phase11. [Report](../reports/2026-12-26-PHASE-10-PROFILE.md) |
 | 10-003 | Hỗ trợ/hủy chuyến/feedback và regression | FE+BE | 10-001;10-002 | TODO | Support paths, cancellation details/policy, report bug, privacy UI; DEV tests |
 
 ## Phase 11 — UAT, mobile builds và tích hợp
 
 | Task | Công việc | Phạm vi | Phụ thuộc | Status | Acceptance / Evidence |
 |---|---|---|---|---|---|
-| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | TODO | Happy/negative flows, ownership/authorization, duplicate/concurrency, authenticated DEV history/detail/rebook UAT, Vercel/Render SHA; inherited Expo plist/minimatch audit remediation before production/native release, review29/12/2026 (report02-003) |
+| 11-001 | Full web/backend UAT và security regression | FE+BE | 10-003;08-004;09-004 | TODO | Happy/negative flows, ownership/authorization, duplicate/concurrency, authenticated DEV profile/history/detail/rebook UAT, Vercel/Render SHA; inherited Expo plist/minimatch audit remediation before production/native release, review29/12/2026 (report02-003) |
 | 11-002 | Android EAS development/preview build & real device | FE | 11-001;01-003 | TODO | Build ID, Android permission/map/notification nếu scope, app resume, smoke & issues |
 | 11-003 | iOS EAS development/TestFlight & real device | FE | 11-001;01-003 | TODO | Build ID, iOS permissions, tracking, release checks, smoke & issues |
 | 11-004 | Kiểm chứng integration SuperApp + auth production | FE+BE + phối hợp | 02-004;11-001 | TODO | Host contract thật, session exchange, revoke; standalone auth nếu phát hành riêng; BLOCKED khi host/account thiếu |
